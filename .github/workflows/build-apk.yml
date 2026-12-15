@@ -2,6 +2,8 @@ name: Compilar APK y AAB
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +39,11 @@ jobs:
           path: |
             app/build/outputs/bundle/release/app-release.aab
             app/build/outputs/apk/release/app-release.apk
+      - name: Publicar la APK en Releases (descarga directa)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk FORGE.apk
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" FORGE.apk --title "FORGE (compilación ${{ github.run_number }})" --notes "APK lista para instalar. Descarga FORGE.apk, ábrelo en tu celular y permite instalar desde orígenes desconocidos." --latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
