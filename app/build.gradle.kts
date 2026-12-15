@@ -17,6 +17,16 @@ android {
         versionName = "3.3.1"
     }
 
+    // Llave fija para las compilaciones de prueba: así cada APK nueva se instala encima de la anterior sin perder datos
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     // Firma para Google Play: define las variables de entorno o el archivo keystore.properties (ver PUBLICAR_EN_GOOGLE_PLAY.md)
     val ksFile = rootProject.file("keystore.properties")
     val ks = Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }
