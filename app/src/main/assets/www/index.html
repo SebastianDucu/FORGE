@@ -239,6 +239,15 @@ h1{letter-spacing:-.6px}h2{letter-spacing:-.3px}
 .lend{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 0}
 @media(max-width:380px){.lhc h1{font-size:30px}.lstats b{font-size:18px}.pill3{grid-template-columns:1fr}}
 .updb{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:1px solid transparent;color:var(--ink);background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(135deg,#FF8A3D,#38BDF8) border-box}.updb .oi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#38BDF8;flex:none}.updb .tx{flex:1}.updb .tx b{display:block}.updb .tx span{font-size:12px;color:var(--mu)}
+.pgc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:16px;border-radius:20px;color:var(--ink);border:1px solid rgba(250,204,21,.45);background:radial-gradient(120% 140% at 100% 0%,rgba(250,204,21,.16),transparent 55%),linear-gradient(160deg,#1c2436,#121a2b)}
+.pgc.on{display:block;border-color:rgba(250,204,21,.6)}.pgi{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;color:#0B1120;background:linear-gradient(145deg,#FDE047,#EAB308);box-shadow:0 8px 22px rgba(234,179,8,.35)}
+.pgc .tx{flex:1}.pgc .tx b{display:block;font-size:16px}.pgc .tx span{font-size:12px;color:var(--mu)}
+.pgm.on{border-color:rgba(250,204,21,.7);box-shadow:0 0 0 1px rgba(250,204,21,.3)}.pgd{display:grid;gap:6px;margin-top:12px}.pgd span{font-size:12.5px;color:var(--mu);padding:8px 10px;border-radius:10px;background:rgba(148,163,184,.07)}.pgd b{color:#FACC15;margin-right:6px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 12px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);color:var(--ink);text-align:left}.tl .i{color:var(--ac)}.tl b{font-size:14px;margin-top:4px}.tl span{font-size:11px;color:var(--mu)}
+.ivg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ivg .card{padding:10px}.ivg .ib{width:34px;height:34px}.wrapc{display:flex;flex-wrap:wrap;gap:8px}.wrapc .chip{cursor:pointer;padding:8px 12px}
+.ivbig{text-align:center;padding:30px 10px;border-radius:24px;border:1px solid var(--bd);background:#151D2E;transition:background .3s}.ivbig.w{background:linear-gradient(160deg,rgba(255,107,26,.35),rgba(232,72,12,.15));border-color:rgba(255,107,26,.6)}.ivbig.r{background:linear-gradient(160deg,rgba(56,189,248,.25),rgba(56,189,248,.06));border-color:rgba(56,189,248,.5)}
+.ivbig #ivph{font-size:22px}.ivbig #ivt{font-size:96px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:359px){.ivg .ib{width:28px;height:28px}.ivg b{font-size:17px!important}.tl span{display:none}}
 .pg{animation:pg .32s cubic-bezier(.2,.7,.2,1)}@keyframes pg{from{opacity:0;transform:translateY(10px)}}
 #app{padding-bottom:130px}
 nav.tb{left:10px;right:10px;bottom:10px;border-radius:26px;border:1px solid rgba(75,85,99,.6);background:rgba(15,20,32,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -692,8 +701,61 @@ wGluteA:['Glúteo y femoral','lower',[['gluteo','c'],['isquios','c'],['gluteo','
 wQuad:['Pierna y glúteo','lower',[['cuadriceps','c'],['gluteo','c'],['cuadriceps','c'],['gluteo','i'],['gemelo','i'],['core','i']]],
 wUpper:['Torso y postura','upper',[['espalda','c'],['hombro','c'],['espalda','c'],['pecho','c'],['hombro','i'],['triceps','i'],['core','i']]],
 wGluteB:['Glúteo intenso','lower',[['gluteo','c'],['cuadriceps','c'],['isquios','c'],['gluteo','i'],['gluteo','i'],['core','i']]],
-wFull:['Cuerpo completo con glúteo','full',[['gluteo','c'],['espalda','c'],['cuadriceps','c'],['hombro','c'],['gluteo','i'],['core','i']]]
+wFull:['Cuerpo completo con glúteo','full',[['gluteo','c'],['espalda','c'],['cuadriceps','c'],['hombro','c'],['gluteo','i'],['core','i']]],
+aChBk:['Pecho y espalda en superseries','upper',[['pecho','c','banca'],['espalda','c','dominadas'],['pecho','c','inclinado'],['espalda','c','remobarra'],['pecho','i','aperturas'],['espalda','i','pullover'],['core','i','rueda']]],
+aShAr:['Hombro y brazos','upper',[['hombro','c','militar'],['hombro','c','arnold'],['hombro','i','laterales'],['biceps','i','curlbarra'],['triceps','c','bancacerrado'],['biceps','i','curlinc'],['triceps','i','frances']]],
+aLegs:['Pierna completa y gemelo','lower',[['cuadriceps','c','sentadilla'],['cuadriceps','c','frontal'],['isquios','c','rumano'],['cuadriceps','i','extcuad'],['isquios','i','curlfem'],['gemelo','i','burro'],['core','i','colgado']]],
+yChBi:['Pecho y bíceps al fallo','upper',[['pecho','c','inclinado'],['pecho','c','banca'],['pecho','i','aperturas'],['pecho','i','crossover'],['biceps','i','curlbarra'],['biceps','i','scott']]],
+yBack:['Espalda Blood & Guts','upper',[['espalda','c','jalon'],['espalda','i','pullover'],['espalda','c','yates'],['espalda','c','remomanc'],['isquios','c','pesomuerto']]],
+yShTr:['Hombro y tríceps al fallo','upper',[['hombro','c','pressmanc'],['hombro','i','laterales'],['hombro','i','pajaros'],['triceps','i','extpolea'],['triceps','i','frances']]],
+yLegs:['Pierna al fallo','lower',[['cuadriceps','i','extcuad'],['cuadriceps','c','prensa'],['cuadriceps','c','hack'],['isquios','i','curlfem'],['isquios','c','stiffleg'],['gemelo','i','talonpie']]],
+fChTr:['Pecho y tríceps FST-7','upper',[['pecho','c','inclinado'],['pecho','c','bancam'],['pecho','i','aperturas'],['pecho','i','pecdeck','F'],['triceps','c','bancacerrado'],['triceps','i','extpolea','F']]],
+fBack:['Espalda FST-7','upper',[['espalda','c','dominadas'],['espalda','c','remobarra'],['espalda','c','remot'],['espalda','c','jalonneutro'],['espalda','i','pullover','F']]],
+fLegs:['Pierna FST-7','lower',[['cuadriceps','c','sentadilla'],['cuadriceps','c','prensa'],['isquios','c','rumano'],['isquios','i','curlfem'],['cuadriceps','i','extcuad','F'],['gemelo','i','talonpie']]],
+fShou:['Hombro FST-7','upper',[['hombro','c','pressmanc'],['hombro','i','laterales'],['hombro','i','pajaros'],['hombro','i','lateralpol','F'],['core','i','crunchpolea']]],
+fArms:['Brazos FST-7','upper',[['biceps','i','curlbarra'],['biceps','i','martillo'],['biceps','i','curlpolea','F'],['triceps','c','jmpress'],['triceps','i','extnuca'],['triceps','i','extpolea','F']]],
+cBack:['Espalda y bíceps pesado','upper',[['isquios','c','pesomuerto','P'],['espalda','c','remobarra'],['espalda','c','remot'],['espalda','c','jalon'],['biceps','i','curlbarra'],['biceps','i','martillo']]],
+cChest:['Pecho, hombro y tríceps pesado','upper',[['pecho','c','banca','P'],['pecho','c','inclinado'],['hombro','c','militar'],['hombro','i','laterales'],['triceps','c','bancacerrado'],['triceps','i','frances']]],
+cLegs:['Pierna pesada de potencia','lower',[['cuadriceps','c','sentadilla','P'],['cuadriceps','c','frontal'],['cuadriceps','c','prensa'],['isquios','c','stiffleg'],['isquios','i','curlfem'],['gemelo','i','talonpie']]],
+bPush:['Empuje estético','upper',[['pecho','c','inclinado'],['pecho','c','maquinapecho'],['hombro','c','pressmanc'],['hombro','i','laterales'],['triceps','i','extnuca'],['triceps','i','extpolea']]],
+bPull:['Espalda ancha y bíceps','upper',[['espalda','c','jalonneutro'],['espalda','c','remopolea'],['espalda','c','meadows'],['espalda','i','pullover'],['biceps','i','curlinc'],['biceps','i','curlbayes']]],
+bLegs:['Pierna estética','lower',[['isquios','i','curlfem'],['cuadriceps','c','hack'],['cuadriceps','c','bulgara'],['isquios','c','rumano'],['cuadriceps','i','extcuad'],['gemelo','i','talonsent']]],
+bUp:['Torso en V','upper',[['pecho','c','inclsmith'],['espalda','c','kroc'],['hombro','i','lateralpol'],['pecho','i','crossover'],['espalda','c','jalon'],['hombro','i','facepull']]],
+bArms:['Brazos y hombro lateral','upper',[['hombro','i','laterales'],['biceps','i','spider'],['triceps','i','katana'],['biceps','i','martillo'],['triceps','c','jmpress'],['hombro','i','pajaros']]],
+wPump:['Glúteo de competencia','lower',[['gluteo','c','hipthrust'],['gluteo','i','abduccion'],['gluteo','i','patadacuad'],['isquios','i','curlfem'],['gluteo','i','kasbridge'],['gluteo','i','frogpump']]],
+gShBk:['Hombro redondo y espalda en V','upper',[['hombro','c','pressmanc'],['espalda','c','jalon'],['hombro','i','laterales'],['espalda','c','remopolea'],['hombro','i','lateralpol'],['hombro','i','pajaros']]]
 };
+/* Programas de campeones: se activan en Entrenar y reemplazan la rutina generada */
+const PROG={
+arnold:{n:'Volumen de la Era Dorada',by:'Estilo Arnold Schwarzenegger',sx:'m',lv:'ia',T:['aChBk','aShAr','aLegs','aChBk','aShAr','aLegs'],min:90,m:'arnold',d:'Doble división clásica: cada músculo 2 veces por semana con mucho volumen. Pecho y espalda en superseries, como en el gimnasio de Venice de los años 70.',k:['Pirámides 12-10-8-8-6','Superseries antagonistas','6 días']},
+yates:{n:'Blood & Guts: alta intensidad',by:'Estilo Dorian Yates',sx:'mf',lv:'ia',T:['yChBi','yBack','yShTr','yLegs'],min:60,m:'hit',d:'Pocas series pero brutales: calientas subiendo peso y haces 1 serie al fallo total, más una serie de descarga. Sesiones cortas con descanso largo entre días.',k:['1 serie al fallo','Negativas y forzadas','4 días']},
+fst7:{n:'FST-7: estiramiento de fascia',by:'Método de Hany Rambod',sx:'mf',lv:'ia',T:['fChTr','fBack','fLegs','fShou','fArms'],min:75,m:'fst7',d:'El método que usaron campeones del Olympia como Jay Cutler y Phil Heath: trabajo pesado y al final 7 series con 30 a 45 s de descanso para un bombeo máximo.',k:['7 series finales','Bombeo extremo','5 días']},
+power:{n:'Powerbuilding pesado',by:'Estilo Ronnie Coleman',sx:'m',lv:'a',T:['cBack','cChest','cLegs','cBack','cChest','cLegs'],min:90,m:'power',d:'Fuerza de powerlifter y volumen de culturista: cada día abre con un básico muy pesado a pocas repeticiones y sigue con volumen alto.',k:['Básico de 3-5 reps','Volumen alto','6 días']},
+classic:{n:'Físico clásico estético',by:'Estilo Chris Bumstead (Classic Physique)',sx:'m',lv:'ia',T:['bPush','bPull','bLegs','bUp','bArms'],min:75,m:'classic',d:'Proporción antes que peso: técnica perfecta, tempo controlado y estiramiento completo. Mucho trabajo de hombro lateral y espalda para la forma en V.',k:['Tempo 3-1-1','Estiramiento cargado','5 días']},
+wellness:{n:'Glúteo de competencia',by:'Estilo de campeonas Wellness y Bikini',sx:'f',lv:'ia',T:['wGluteA','wUpper','wQuad','wGluteB','wPump'],min:70,m:'wellness',d:'Glúteo 3 veces por semana con hip thrust pesado, abducciones y series de bombeo, más torso para equilibrar la figura.',k:['Glúteo x3','Superseries de bombeo','5 días']},
+figure:{n:'Figura en V',by:'Estilo de campeonas Figure',sx:'f',lv:'ia',T:['wGluteA','gShBk','wQuad','wGluteB','gShBk'],min:70,m:'figure',d:'Hombros redondos y espalda ancha con cintura estrecha y glúteo firme: el balance que premian los jueces.',k:['Hombro x2','Drop sets','5 días']}
+};
+const progOk=k=>{const g=PROG[k],P=S.profile;return g&&g.sx.includes(isW()?'f':'m')&&g.lv.includes(P.lvl)&&P.eq==='gym'};
+const curProg=()=>{const k=S.profile&&S.profile.prog;return k&&progOk(k)?k:null};
+function applyProg(ex,m,wk){
+ ex.forEach(e=>{e.tech='';e.ss=0});
+ const comp=e=>EX[e.id].t==='c',pair=(a,b,ta,tb)=>{if(a&&b){a.ss=1;b.ss=2;a.tech=ta;b.tech=tb}};
+ if(m==='arnold'){ex.forEach((e,j)=>{e.sets=comp(e)?5:4;e.reps=comp(e)?'6-12':'10-12';e.rest=comp(e)?90:60});
+  ex[0].tech='Pirámide 12-10-8-8-6 subiendo el peso';
+  const ant=ex.filter(e=>['pecho','espalda','biceps','triceps'].includes(EX[e.id].m));
+  for(let j=0;j+1<ant.length;j++){const a=ant[j],b=ant[j+1];if(EX[a.id].m!==EX[b.id].m&&ex.indexOf(b)===ex.indexOf(a)+1&&!a.ss&&!b.ss){pair(a,b,'Superserie Arnold: pasa directo al siguiente músculo','Superserie: descansa al terminar los dos');j++}}}
+ if(m==='hit'){ex.forEach(e=>{e.sets=2;e.reps=comp(e)?'6-10':'8-12';e.rest=180;e.rir='0';e.tech='Calienta con 2 o 3 series subiendo peso. Serie 1 al fallo total; serie 2 con 20% menos'});
+  if(ex[0])ex[0].tech='Calienta con 3 series subiendo peso. Serie 1 al fallo y 2 repeticiones forzadas o negativas; serie 2 con 20% menos'}
+ if(m==='fst7'){ex.forEach(e=>{e.sets=comp(e)?4:3;e.reps=comp(e)?'8-10':'10-12';e.rest=comp(e)?120:75;if(e.f==='F'){e.sets=7;e.reps='8-12';e.rest=35;e.tech='FST-7: 7 series con 30-45 s de pausa. Bebe agua y estira el músculo entre series'}})}
+ if(m==='power'){ex.forEach(e=>{e.sets=comp(e)?4:3;e.reps=comp(e)?'8-12':'10-15';e.rest=comp(e)?120:60;if(e.f==='P'){e.sets=5;e.reps='3-5';e.rest=210;e.tech='Pirámide pesada: sube hasta un top de 3 a 5 repeticiones con técnica sólida'}});
+  const iso=ex.filter(e=>!comp(e));if(iso.length)iso[iso.length-1].tech='Última serie al fallo y drop set';}
+ if(m==='classic'){ex.forEach(e=>{e.sets=comp(e)?4:3;e.reps=comp(e)?'6-10':'10-15';e.rest=comp(e)?150:75;e.tech=comp(e)?'Tempo 3-1-1 y estiramiento completo abajo':'Pausa de 1 s en la contracción'});
+  const iso=ex.filter(e=>!comp(e));if(iso.length)iso[iso.length-1].tech='Rest-pause en la última serie: 15 s de pausa y al fallo'}
+ if(m==='wellness'||m==='figure'){ex.forEach(e=>{const g=EX[e.id].m;e.sets=comp(e)?4:3;e.reps=comp(e)?'8-12':'12-20';e.rest=comp(e)?120:45;if(g==='gluteo'&&comp(e))e.tech='Pausa de 2 s arriba apretando glúteo'});
+  const gi=ex.filter(e=>!comp(e)&&EX[e.id].m==='gluteo');if(gi[1]){ex.splice(ex.indexOf(gi[1]),1);ex.splice(ex.indexOf(gi[0])+1,0,gi[1])}pair(gi[0],gi[1],'Superserie de glúteo: sin descanso','Superserie y bombeo final de 30 repeticiones');
+  if(m==='figure'){const sh=ex.filter(e=>EX[e.id].m==='hombro'&&!comp(e));sh.forEach(e=>e.sets=4);if(sh.length)sh[sh.length-1].tech='Drop set triple en la última serie'}}
+ if(wk>=4&&wk<=5&&m!=='hit')ex.forEach(e=>{if(comp(e)&&e.f!=='P'&&e.f!=='F')e.sets++});
+}
 const WARM={
 lower:['5 min de bicicleta o caminata rápida','Balanceo de piernas: 10 por lado','Sentadilla corporal con pausa: 10 repeticiones','Puente de glúteo: 15 repeticiones','2 series ligeras del primer ejercicio'],
 upper:['5 min de elíptica o remo suave','Círculos de brazos y rotaciones de hombro: 15','Flexiones escapulares: 10','Remo invertido o jalón ligero: 12','2 series ligeras del primer ejercicio'],
@@ -731,11 +793,11 @@ function finisher(zone,i,cyc,dl){
 }
 function session(key,i,wk,cyc){
  const P=S.profile,[name,zone,s0]=TPL[key],lvl=P.lvl,dl=wk===6,w=isW();
- let slots=s0.slice();if(+P.min<=45)slots=slots.slice(0,5);if(+P.min>=90)slots.push(w?['gluteo','i']:zone==='lower'?['isquios','c']:['espalda','c']);
+ let slots=s0.slice();if(!curProg()&&+P.min<=45)slots=slots.slice(0,5);if(!curProg()&&+P.min>=90)slots.push(w?['gluteo','i']:zone==='lower'?['isquios','c']:['espalda','c']);
  const used=[];
- const ex=slots.map(([m,t],j)=>{
+ const ex=slots.map(([m,t,fx,fl],j)=>{
   const sk=cyc+'-'+key+'-'+i+'-'+j;const sw=S.exSwaps[sk];
-  const id=sw&&EX[sw]&&allowed(EX[sw])?sw:pickEx(m,t,used,j===0?cyc:i*2+j+cyc*2);
+  const id=sw&&EX[sw]&&allowed(EX[sw])?sw:fx&&EX[fx]&&allowed(EX[fx])&&!used.includes(fx)?fx:pickEx(m,t,used,j===0?cyc:i*2+j+cyc*2);
   if(!id)return null;used.push(id);
   const x=EX[id],main=j===0&&x.t==='c',comp=x.t==='c';
   let sets,reps,rest;
@@ -749,13 +811,13 @@ function session(key,i,wk,cyc){
    rest=main?(lvl==='b'?150:180):comp?120:60;
   }
   if(wk>=3&&wk<=5&&comp)sets++;if(wk===5&&!comp)sets++;if(dl)sets=Math.max(2,Math.ceil(sets/2));
-  return{id,sk,m,sets,reps,rest,rir:{1:'3',2:'2-3',3:'2',4:'1-2',5:'0-1',6:'4'}[wk],tech:'',ss:0};
+  return{id,sk,m,sets,reps,rest,rir:{1:'3',2:'2-3',3:'2',4:'1-2',5:'0-1',6:'4'}[wk],tech:'',ss:0,f:fl||''};
  }).filter(Boolean);
  const fin=finisher(zone,i,cyc,dl);
  if(!dl&&P.goal==='fat')ex.forEach((e,j)=>{if(j>0)e.rest=Math.max(30,Math.round(e.rest*.7/5)*5)});
  const est=()=>10+ex.reduce((a,e)=>a+e.sets*(45+e.rest),0)/60+(fin?fin.m:0);
- while(est()>+P.min+12&&ex.some(e=>e.sets>3)){const e=ex.reduce((a,b)=>b.sets>a.sets?b:a);e.sets--}
- while(est()>+P.min+12&&ex.length>5)ex.pop();
+ while(!curProg()&&est()>+P.min+12&&ex.some(e=>e.sets>3)){const e=ex.reduce((a,b)=>b.sets>a.sets?b:a);e.sets--}
+ while(!curProg()&&est()>+P.min+12&&ex.length>5)ex.pop();
  const cs=ex.filter(e=>EX[e.id].t==='c'),is=ex.filter(e=>EX[e.id].t==='i');
  const pairIso=(ta,tb)=>{for(let j=ex.length-1;j>=1;j--){const a=ex[j-1],b=ex[j];if(EX[a.id].t==='i'&&EX[b.id].t==='i'&&!a.ss&&!b.ss){a.ss=1;b.ss=2;a.tech=ta;b.tech=tb;return}}};
  if(dl)ex.forEach(e=>e.tech='Descarga: 60-70% de la carga, sin llegar al fallo');
@@ -790,10 +852,12 @@ function session(key,i,wk,cyc){
   if(lvl==='a'&&cs[1])cs[1].tech='Pausa de 2 s en el estiramiento máximo y rest-pause final';
  }
  if(!dl&&P.goal==='recomp'&&lvl!=='b'&&is.length&&!is[0].tech)is[0].tech='Tempo 4-0-1: 4 s bajando para más tensión';
- const lim=+P.min+10,dec=m=>{while(est()>lim&&ex.some(e=>e.sets>m)){const e=ex.reduce((a,b)=>b.sets>a.sets?b:a);e.sets--}};
- dec(3);
+ const pg=curProg();if(pg&&!dl)applyProg(ex,PROG[pg].m,wk);
+ if(pg&&dl)ex.forEach(e=>{if(e.f==='F'){e.sets=3;e.rest=60}});
+ const lim=Math.max(+P.min,pg?PROG[pg].min:0)+10,dec=m=>{while(est()>lim&&ex.some(e=>e.sets>m)){const e=ex.reduce((a,b)=>b.sets>a.sets?b:a);e.sets--}};
+ if(!pg){dec(3);
  while(est()>lim&&ex.length>4){const r=ex.pop();if(r.ss===2){const q=ex[ex.length-1];if(q&&q.ss===1){q.ss=0;q.tech=''}}}
- dec(2);
+ dec(2)}
  const mins=Math.round(est());
  return{key,i,name,zone,ex,fin,warm:WARM[zone],mins,wk,dl};
 }
@@ -806,10 +870,11 @@ function weekPlanRaw(d){
  const days=+S.profile.days;
  const T=isW()?{3:['wGluteA','wFull','wQuad'],4:['wGluteA','wUpper','wQuad','wGluteB'],5:['wGluteA','wUpper','wQuad','wGluteB','wUpper'],6:['wGluteA','wUpper','wQuad','wGluteB','wUpper','wFull']}[days]
   :{3:['mFullA','mFullB','mFullC'],4:['mUpper','mLower','mUpper','mLower'],5:['mPush','mPull','mLegs','mUpper','mLower'],6:['mPush','mPull','mLegs','mPush','mPull','mLegs']}[days];
- const WD={3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]}[days];
+ const pg=curProg(),TT=pg?PROG[pg].T:T,nd=TT.length;
+ const WD={3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]}[nd];
  const {wk,cyc}=cycleInfo(d);const out=Array(7).fill(null);
- T.forEach((k,i)=>out[WD[i]]=session(k,i,wk,cyc));
- if(S.profile.goal!=='muscle'&&days<=5&&wk!==6){const d=[5,6].find(x=>!out[x]);if(d!=null)out[d]=metSession(wk,cyc)}
+ TT.forEach((k,i)=>out[WD[i]]=session(k,i,wk,cyc));
+ if(S.profile.goal!=='muscle'&&nd<=5&&wk!==6){const d=[5,6].find(x=>!out[x]);if(d!=null)out[d]=metSession(wk,cyc)}
  return out;
 }
 function metSession(wk,cyc){
@@ -819,7 +884,7 @@ function metSession(wk,cyc){
  const mins=Math.round(8+ex.reduce((a,e)=>a+e.sets*(parseInt(e.reps)+e.rest),0)/60+ex[0].sets*1.5);
  return{key:'met',i:9,name:'Metabólico quemagrasa',zone:'full',ex,fin:null,warm:WARM.full,mins,wk,dl:false,opt:true};
 }
-const splitName=()=>(isW()?{3:'Glúteo + cuerpo completo 3 días',4:'Glúteo / Torso / Pierna 4 días',5:'Enfoque glúteo 5 días',6:'Enfoque glúteo 6 días'}:{3:'Fuerza total 3 días',4:'Torso / Pierna pesado 4 días',5:'Fuerza pesada 5 días',6:'Empuje / Tirón / Pierna pesado x2'})[+S.profile.days];
+const splitName=()=>curProg()?PROG[curProg()].n:(isW()?{3:'Glúteo + cuerpo completo 3 días',4:'Glúteo / Torso / Pierna 4 días',5:'Enfoque glúteo 5 días',6:'Enfoque glúteo 6 días'}:{3:'Fuerza total 3 días',4:'Torso / Pierna pesado 4 días',5:'Fuerza pesada 5 días',6:'Empuje / Tirón / Pierna pesado x2'})[+S.profile.days];
 function lastFor(id,reps){
  for(let i=S.workouts.length-1;i>=0;i--){const s=S.workouts[i].sets.filter(x=>x.ex===id);
   if(s.length){const best=s.reduce((a,b)=>b.w*b.r>a.w*a.r?b:a);const top=parseInt(String(reps).split('-').pop())||10;const all=s.every(x=>x.r>=top);
@@ -854,11 +919,11 @@ function mealCalc(type,tg,seed){
  gc=Math.min(gc,cid==='avena'?140:cid==='banano'?240:450);
  let gf=0;if(gid){const G=FD[gid];gf=Math.max(0,(tg.f-ff-P.f*gp/100-(C?C.f*gc/100:0))/G.f*100);gf=Math.min(gf,gid==='aceite'?20:gid==='aguacate'?150:40)}
  const r5=x=>Math.round(x/5)*5;
- let items=[[pid,r5(gp)],[cid,r5(gc)],[gid,r5(gf)],...fixed].filter(x=>x[0]&&x[1]>=5);
- items=items.map(([id,g])=>{const u=FD[id].u;if(u&&(id==='huevo'||id==='claras'||id==='arepa'||id==='pan'))g=Math.max(u[0],Math.round(g/u[0])*u[0]);return[id,g]});
+ let items=[[pid,r5(gp),'p'],[cid,r5(gc),'c'],[gid,r5(gf),'g'],...fixed.map(x=>[...x,'x'])].filter(x=>x[0]&&x[1]>=5);
+ items=items.map(([id,g,r])=>{const u=FD[id].u;if(u&&(id==='huevo'||id==='claras'||id==='arepa'||id==='pan'))g=Math.max(u[0],Math.round(g/u[0])*u[0]);return[id,g,r]});
  const tot={p:0,c:0,f:0};items.forEach(([id,g])=>{const f=FD[id];tot.p+=f.p*g/100;tot.c+=f.c*g/100;tot.f+=f.f*g/100});
  tot.k=Math.round(tot.p*4+tot.c*4+tot.f*9);tot.p=Math.round(tot.p);tot.c=Math.round(tot.c);tot.f=Math.round(tot.f);
- return{items:items.map(([id,g])=>({id,g})),tot,prep:P.prep};
+ return{items:items.map(([id,g,r])=>({id,g,r})),tot,prep:P.prep};
 }
 const ML={3:[['Desayuno','bf'],['Almuerzo','main'],['Cena','main']],4:[['Desayuno','bf'],['Almuerzo','main'],['Merienda','snack'],['Cena','main']],5:[['Desayuno','bf'],['Media mañana','snack'],['Almuerzo','main'],['Pre-entreno','pre'],['Cena','main']],6:[['Desayuno','bf'],['Media mañana','snack'],['Almuerzo','main'],['Pre-entreno','pre'],['Post-entreno','post'],['Cena','main']]};
 const MW={bf:1,main:1.3,snack:.6,pre:.7,post:.8};
@@ -868,6 +933,11 @@ function mealsFor(key){
   return{n:!train&&(t==='pre'||t==='post')?'Merienda':n,t,...m}});
  const tot=meals.reduce((a,m)=>{a.k+=m.tot.k;a.p+=m.tot.p;a.c+=m.tot.c;a.f+=m.tot.f;return a},{k:0,p:0,c:0,f:0});
  if(T.k-tot.k>T.k*.05||T.p-tot.p>T.p*.05){const mi=meals.length,sw=S.swaps[key+'_'+mi]||0;const m=mealCalc('comp',{p:Math.max(0,T.p-tot.p),c:Math.max(0,T.c-tot.c),f:Math.max(0,T.f-tot.f)},base+mi*5+sw*7);if(m.items.length)meals.push({n:'Complemento',t:'comp',...m})}
+ // Si el día se pasa más de 5 % (proteínas vegetales traen carbohidratos y grasa), recorta carbohidratos y grasa, nunca la proteína
+ let tk=meals.reduce((a,m)=>a+m.tot.k,0);
+ if(tk>T.k*1.05){const adj=meals.flatMap(m=>m.items.filter(i=>i.r==='c'||i.r==='g'));const ak=adj.reduce((a,i)=>{const f=FD[i.id];return a+(f.p*4+f.c*4+f.f*9)*i.g/100},0);
+  if(ak>0){const fct=Math.max(.35,1-(tk-T.k*1.01)/ak);adj.forEach(i=>{const u=FD[i.id].u;let g=Math.round(i.g*fct/5)*5;if(u&&(i.id==='arepa'||i.id==='pan'))g=Math.max(u[0],Math.round(g/u[0])*u[0]);i.g=Math.max(5,g)});
+   meals.forEach(m=>{const t={p:0,c:0,f:0};m.items.forEach(i=>{const f=FD[i.id];t.p+=f.p*i.g/100;t.c+=f.c*i.g/100;t.f+=f.f*i.g/100});m.tot={k:Math.round(t.p*4+t.c*4+t.f*9),p:Math.round(t.p),c:Math.round(t.c),f:Math.round(t.f)}})}}
  return{train,T,meals};
 }
 const unitTxt=(id,g)=>{const u=FD[id].u;if(!u)return'';const n=r1(g/u[0]);const pl={unidad:'unidades',clara:'claras',arepa:'arepas',tajada:'tajadas',cdta:'cdtas',cda:'cdas',scoop:'scoops'};return` · ${n} ${n===1?u[1]:pl[u[1]]||u[1]}`};
@@ -1005,7 +1075,7 @@ function plateau(){
 V.train=()=>{
  const t=today(),wp=weekPlan(t),mon=addD(t,-wdi(t)),s=wp[trainDay],ci=cycleInfo(t);
  return`<div class="hero2" style="margin-top:16px">${scene()}<div class="hc"><div class="row sp" style="align-items:flex-start"><div><p class="sm" style="color:#cbd5e1">${splitName()}</p><h1>Entrenar</h1></div><button class="ib gl" data-act="lib" aria-label="Biblioteca de ejercicios">${ic('book')}</button></div><div style="margin-top:22px;max-width:260px"><div class="row sp xs"><span class="b">Mesociclo ${ci.cyc+1} · Semana ${ci.wk}</span><span style="color:#cbd5e1">${PHASE[ci.wk]}</span></div><div class="bar" style="margin-top:6px"><i style="width:${ci.wk/6*100}%"></i></div><p class="xs" style="margin-top:6px;color:#cbd5e1">RIR objetivo: ${{1:'3',2:'2-3',3:'2',4:'1-2',5:'0-1',6:'4'}[ci.wk]} · Objetivo: ${{fat:'quemar grasa',muscle:'ganar músculo',recomp:'recomposición'}[S.profile.goal]}</p></div></div></div>
- ${S.profile.lvl==='b'?guideCard():''}${recBlock()}${champBlock()}${S.profile.lvl!=='b'?guideCard():''}${volCard(wp)}
+ ${progCard()}${toolsCard()}${S.profile.lvl==='b'?guideCard():''}${recBlock()}${champBlock()}${S.profile.lvl!=='b'?guideCard():''}${volCard(wp)}
  <div class="sec week">${Array.from({length:7},(_,i)=>{const d=addD(mon,i),dn=doneOn(dk(d)).length>0;return`<button class="${wp[i]?'tr':''} ${dn?'dn':''} ${i===trainDay?'sel':''}" data-act="day" data-v="${i}"><span>${DS[i]}</span><span class="dot">${dn?ic('check',14):d.getDate()}</span></button>`}).join('')}</div>
  ${s?`<div class="sec"><div class="row sp" style="align-items:flex-start"><div><h2>${esc(s.name)}</h2><p class="mu sm">${DN[trainDay]} · ${s.mins} min · ${s.opt?s.ex[0].sets+' rondas en circuito':s.ex.reduce((a,e)=>a+e.sets,0)+' series'}</p></div>${s.dl?'<span class="chip a">Descarga</span>':''}</div>
  <div class="card sec" style="margin-top:14px"><div class="row g8" style="margin-bottom:8px"><span class="ac">${ic('flame',18)}</span><h3>Calentamiento</h3></div><ul class="lst mu">${s.warm.map(w=>`<li>${w}</li>`).join('')}</ul></div>
@@ -1027,6 +1097,67 @@ function volCard(wp){
 let SCN=0;
 function scene(){const k=++SCN;return`<svg class="scene" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18223A"/><stop offset="1" stop-color="#0B1120"/></linearGradient><radialGradient id="sl${k}" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FF6B1A" stop-opacity=".38"/><stop offset="1" stop-color="#FF6B1A" stop-opacity="0"/></radialGradient><linearGradient id="fl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121A2C"/><stop offset="1" stop-color="#080C17"/></linearGradient></defs><rect width="400" height="180" fill="url(#sg${k})"/><g stroke="#1F2A40" stroke-width="1.5"><line x1="0" y1="34" x2="400" y2="34"/><line x1="40" y1="34" x2="40" y2="150"/><line x1="140" y1="34" x2="140" y2="150"/><line x1="380" y1="34" x2="380" y2="150"/></g><polygon points="262,0 300,0 372,152 190,152" fill="url(#sl${k})"/><polygon points="78,0 104,0 160,152 20,152" fill="url(#sl${k})" opacity=".55"/><g stroke="#33425F" stroke-width="5" stroke-linecap="round"><line x1="252" y1="40" x2="252" y2="150"/><line x1="322" y1="40" x2="322" y2="150"/><line x1="252" y1="42" x2="322" y2="42"/><line x1="240" y1="150" x2="334" y2="150"/></g><line x1="222" y1="92" x2="352" y2="92" stroke="#94A3B8" stroke-width="4"/><rect x="228" y="73" width="11" height="38" rx="3" fill="#FF6B1A"/><rect x="241" y="78" width="7" height="28" rx="2" fill="#B8400C"/><rect x="335" y="73" width="11" height="38" rx="3" fill="#FF6B1A"/><rect x="326" y="78" width="7" height="28" rx="2" fill="#B8400C"/><g stroke="#33425F" stroke-width="4" stroke-linecap="round"><line x1="30" y1="128" x2="170" y2="128"/><line x1="40" y1="128" x2="40" y2="150"/><line x1="160" y1="128" x2="160" y2="150"/></g><g fill="#3B4A66">${[52,80,108,136].map((x,i)=>`<rect x="${x}" y="${116-i}" width="6" height="${12+i*2}" rx="2"/><rect x="${x+14}" y="${116-i}" width="6" height="${12+i*2}" rx="2"/><rect x="${x+5}" y="121" width="10" height="3" fill="#64748B"/>`).join('')}</g><path d="M186 150c-9 0-11-7-11-12 0-7 5-12 11-12s11 5 11 12c0 5-2 12-11 12z" fill="#FF6B1A" opacity=".9"/><path d="M180 128c0-6 12-6 12 0" stroke="#FF6B1A" stroke-width="3" fill="none"/><rect y="150" width="400" height="30" fill="url(#fl${k})"/><line x1="0" y1="150.5" x2="400" y2="150.5" stroke="#FF6B1A" stroke-opacity=".45"/></svg>`}
 const FR=['La disciplina te lleva donde la motivación no alcanza.','Cada serie cuenta. Cada comida suma.','Hoy entrenas por la versión de ti que viene.','El progreso se construye una repetición a la vez.','No se trata de ser perfecto, sino constante.','Tu único rival es quien fuiste ayer.','Sudor hoy, resultados mañana.','El peso no se levanta solo: ve por él.'];
+
+/* ---------- programas de campeones (vista) ---------- */
+function progCard(){
+ const pg=curProg(),L=Object.keys(PROG).filter(k=>PROG[k].sx.includes(isW()?'f':'m'));
+ if(!L.length)return'';
+ if(pg){const g=PROG[pg];return`<div class="sec pgc on"><div class="row sp" style="align-items:flex-start"><div><span class="chip" style="color:#FACC15;border-color:rgba(250,204,21,.45)">${ic('trophy',12)} Programa activo</span><h3 style="margin-top:8px">${esc(g.n)}</h3><p class="xs mu">${esc(g.by)} · ${g.T.length} días · ~${g.min} min</p></div></div><div class="row g8" style="margin-top:12px"><button class="btn s" data-act="progs">Cambiar</button><button class="btn gh s" data-act="prog-off">Volver a mi plan</button></div></div>`}
+ return`<button class="sec pgc" data-act="progs"><span class="pgi">${ic('trophy',26)}</span><span class="tx"><b>Programas de campeones</b><span>${L.length} rutinas avanzadas al estilo de leyendas del culturismo</span></span>${ic('chr',18)}</button>`;
+}
+function progModal(){
+ const P=S.profile,pg=curProg(),L=Object.keys(PROG).filter(k=>PROG[k].sx.includes(isW()?'f':'m'));
+ const why=k=>{const g=PROG[k];if(P.eq!=='gym')return'Necesita gimnasio completo';if(!g.lv.includes(P.lvl))return P.lvl==='b'?'Para nivel intermedio o avanzado':'Solo para nivel avanzado';return''};
+ modal(`<div class="hd"><h2>Programas de campeones</h2><button class="ib" data-act="close" aria-label="Cerrar">${ic('x')}</button></div>
+ <p class="sm mu">Rutinas inspiradas en cómo entrenaban leyendas del culturismo, adaptadas a tu ciclo de 6 semanas con descarga. Reemplazan tu plan mientras estén activas; tu nutrición se mantiene.</p>
+ ${L.map(k=>{const g=PROG[k],w=why(k),on=pg===k;return`<div class="card sec pgm ${on?'on':''}"><div class="row sp" style="align-items:flex-start"><div><h3>${esc(g.n)}</h3><p class="xs" style="color:#FACC15">${esc(g.by)}</p></div><span class="chip">${g.T.length} días</span></div>
+  <p class="sm mu" style="margin-top:8px">${esc(g.d)}</p><div class="meta">${g.k.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${ic('timer',12)} ~${g.min} min</span></div>
+  <div class="pgd">${g.T.map((t,i)=>`<span><b>D${i+1}</b> ${esc(TPL[t][0])}</span>`).join('')}</div>
+  ${w?`<p class="xs mu" style="margin-top:10px">${ic('lock',14)} ${w}</p>`:on?`<button class="btn gh w" style="margin-top:12px" data-act="prog-off">Desactivar</button>`:`<button class="btn w" style="margin-top:12px" data-act="prog-on" data-v="${k}">Usar este programa</button>`}</div>`}).join('')}
+ <p class="xs mu sec">Inspirado en métodos publicados de cada atleta; no es un programa oficial ni está avalado por ellos. Si eres principiante, gana base primero con tu plan personalizado.</p>`);
+}
+/* ---------- herramientas: 1RM y temporizador de intervalos ---------- */
+let rmW=80,rmR=5;
+function rmModal(){
+ const e=rmR<=1?rmW:rmW*(1+rmR/30),b=rmW*36/(37-Math.min(rmR,36)),one=Math.round((e+b)/2*2)/2;
+ const pc=[100,95,90,85,80,75,70,65,60],reps={100:1,95:2,90:4,85:6,80:8,75:10,70:12,65:15,60:20};
+ modal(`<div class="hd"><h2>Calculadora de 1RM</h2><button class="ib" data-act="close" aria-label="Cerrar">${ic('x')}</button></div>
+ <p class="sm mu">Tu máximo estimado a una repetición, sin tener que probarlo. Usa una serie reciente hecha cerca del fallo.</p>
+ <div class="g2 sec"><label class="f"><span>Peso levantado (kg)</span><input class="in" id="rmw" type="text" inputmode="decimal" value="${rmW}"></label><label class="f"><span>Repeticiones</span><input class="in" id="rmr" type="text" inputmode="numeric" value="${rmR}"></label></div>
+ <div class="card sec" style="text-align:center"><p class="xs mu">1RM estimado</p><p style="font-size:40px;font-weight:700;color:var(--ac)" id="rmo">${rmR>12?'—':one+' kg'}</p><p class="xs mu">${rmR>12?'Con más de 12 repeticiones la estimación no es fiable':'Promedio de las fórmulas de Epley y Brzycki'}</p></div>
+ <div class="card sec"><h3>Tabla de porcentajes</h3>${pc.map(x=>`<div class="row sp sm" style="padding:7px 0;border-bottom:1px solid var(--bd)"><span class="mu">${x}%</span><b>${rmR>12?'—':Math.round(one*x/100*2)/2+' kg'}</b><span class="xs mu">~${reps[x]} reps</span></div>`).join('')}</div>
+ <button class="btn gh w sec" data-act="plates" data-v="${Math.round(one*.8/2.5)*2.5}">${ic('scale',18)} Discos para el 80%</button>`);
+ const up=()=>{const w=num($('#rmw').value),r=Math.round(num($('#rmr').value));if(w>0&&r>0&&r<=30&&(w!==rmW||r!==rmR)){rmW=w;rmR=r;const f=document.activeElement&&document.activeElement.id;rmModal();if(f){const n=$('#'+f);n.focus();n.setSelectionRange(n.value.length,n.value.length)}}};
+ $('#rmw').addEventListener('input',up);$('#rmr').addEventListener('input',up);
+}
+const IVP=[['Tabata',20,10,8],['HIIT 30/30',30,30,10],['EMOM 1 min',50,10,12],['HIIT 40/20',40,20,8],['Sprints 15/45',15,45,10]];
+let IV={w:40,r:20,n:8,run:false},ivT=null;
+function ivModal(){
+ const st=IV.run;
+ modal(`<div class="hd"><h2>Temporizador de intervalos</h2><button class="ib" data-act="iv-close" aria-label="Cerrar">${ic('x')}</button></div>
+ ${st?`<div class="ivbig ${IV.ph}"><p class="b" id="ivph">${IV.ph==='w'?'¡Trabaja!':IV.ph==='r'?'Descansa':'Prepárate'}</p><p id="ivt">${IV.left}</p><p class="sm" id="ivn">Ronda ${IV.k} de ${IV.n}</p></div>
+  <button class="btn gh w sec" data-act="iv-stop">${ic('pause',18)} Detener</button>`
+ :`<p class="sm mu">Para finalizadores, cardio HIIT y circuitos. Vibra y suena al cambiar de fase.</p>
+  <div class="wrapc sec">${IVP.map(([n,w,r,k])=>`<button class="chip ${IV.w===w&&IV.r===r&&IV.n===k?'a':''}" data-act="iv-pre" data-v="${w},${r},${k}">${n}</button>`).join('')}</div>
+  <div class="ivg sec">${[['w','Trabajo','s',5,300,5],['r','Descanso','s',0,300,5],['n','Rondas','',1,50,1]].map(([f,l,u,mn,mx,st])=>`<div class="card"><p class="xs mu">${l}</p><div class="row sp"><button class="ib" data-act="iv-set" data-v="${f},${-st},${mn},${mx}" aria-label="Menos ${l}">${ic('minus',18)}</button><b style="font-size:22px">${IV[f]}${u}</b><button class="ib" data-act="iv-set" data-v="${f},${st},${mn},${mx}" aria-label="Más ${l}">${ic('plus',18)}</button></div></div>`).join('')}</div>
+  <p class="sm mu sec">Duración total: ${Math.floor((IV.w+IV.r)*IV.n/60)} min ${(IV.w+IV.r)*IV.n%60} s</p>
+  <button class="btn w big sec" data-act="iv-go">${ic('play',18)} Empezar</button>`}`);
+}
+function ivBeep(f,ms){try{const A=ivBeep.a||(ivBeep.a=new (window.AudioContext||window.webkitAudioContext)()),o=A.createOscillator(),g=A.createGain();o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime);o.start();o.stop(A.currentTime+ms/1000)}catch(e){}}
+function ivStart(){IV.run=true;IV.ph='p';IV.k=1;IV.end=Date.now()+5000;IV.left=5;keepAwake(true);ivModal();clearInterval(ivT);ivT=setInterval(ivTick,250)}
+function ivStop(){clearInterval(ivT);ivT=null;IV.run=false;keepAwake(false)}
+function ivTick(){
+ if(!IV.run)return;if(!$('#ivt')&&!$('.ivbig')){ivStop();return}const left=Math.ceil((IV.end-Date.now())/1000);
+ if(left<=0){
+  if(IV.ph==='w'&&IV.r===0&&IV.k<IV.n){IV.k++;IV.end=Date.now()+IV.w*1000}
+  else if(IV.ph==='p'||(IV.ph==='r')){if(IV.ph==='r')IV.k++;IV.ph='w';IV.end=Date.now()+IV.w*1000}
+  else if(IV.k>=IV.n){ivStop();ivBeep(660,700);nv('vibrate','600');toast('Intervalos completados');if($('#md').classList.contains('on'))ivModal();return}
+  else{IV.ph='r';IV.end=Date.now()+IV.r*1000}
+  ivBeep(IV.ph==='w'?880:520,250);nv('vibrate','250');ivModal();return}
+ IV.left=left;if(left<=3&&IV.lastB!==left){IV.lastB=left;ivBeep(740,90)}
+ const t=$('#ivt');if(t)t.textContent=left;
+}
+function toolsCard(){return`<div class="sec tools"><button class="tl" data-act="rm">${ic('target',20)}<b>1RM</b><span>Máximo estimado</span></button><button class="tl" data-act="plates">${ic('scale',20)}<b>Discos</b><span>Qué poner</span></button><button class="tl" data-act="iv">${ic('timer',20)}<b>Intervalos</b><span>HIIT y Tabata</span></button></div>`}
 function guideCard(){return`<button class="opt sec" data-act="guide" style="border-color:rgba(34,197,94,.45)"><span class="oi" style="color:var(--ac2)">${ic('book')}</span><span class="tx"><b>Guía para principiantes</b><span>Cómo elegir el peso, qué es el RIR, cómo progresar y entrenar seguro</span></span>${ic('chr',18)}</button>`}
 function champBlock(){
  const w=isW(),ids=Object.keys(CHAMP).filter(id=>EX[id]&&allowed(EX[id])&&(w?RECW_ID.includes(id)||['seal','arnold','scott','crossover','pecdeck'].includes(id):!['bstance','smithrev'].includes(id)));
@@ -1487,6 +1618,16 @@ document.addEventListener('click',ev=>{
  case'bf-use':S.profile.bf=+v;save();render();toast('Tu plan ahora usa tu % de grasa');break;
  case'steptest':stepTest();break;
  case'lib':libModal();break;
+ case'progs':progModal();break;
+ case'prog-on':{if(!S.profile.prog)S.profile.days0=S.profile.days;S.profile.prog=v;S.profile.days=PROG[v].T.length;save();closeM();trainDay=wdi(today());softRender();toast('Programa activado: '+PROG[v].n);break}
+ case'prog-off':{delete S.profile.prog;if(S.profile.days0){S.profile.days=S.profile.days0;delete S.profile.days0}save();closeM();softRender();toast('Volviste a tu plan personalizado');break}
+ case'rm':rmModal();break;
+ case'iv':ivModal();break;
+ case'iv-pre':{const[a,b,c]=v.split(',').map(Number);IV.w=a;IV.r=b;IV.n=c;ivModal();break}
+ case'iv-set':{const[f,d,mn,mx]=v.split(',');IV[f]=Math.min(+mx,Math.max(+mn,IV[f]+ +d));ivModal();break}
+ case'iv-go':ivBeep(600,60);ivStart();break;
+ case'iv-stop':ivStop();ivModal();break;
+ case'iv-close':ivStop();closeM();break;
  case'lib-m':libM=v;libModal();break;
  case'ex-info':exInfo(v);break;
  case'swap-ex':swapModal(v,b.dataset.m,b.dataset.id);break;
@@ -1980,7 +2121,7 @@ function landing(mode){
 
 V.about=()=>landing('about');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)new MutationObserver(()=>document.querySelectorAll('.vid svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}})).observe(document.body,{childList:true,subtree:true});
-if(/[?&]qa\b/.test(location.search))window.__qa={rc:q=>ruleCoach(q),EX,FD,FOODS,BEG,FIG,FIG2,REGR,RECW,HEAVY,CHAMP,MUS,weekPlan,mealsFor,calc,dayT,streak,setP:p=>{S=blank();S.set=defSet();S.profile=p;S.start=dk()},get S(){return S}};
+if(/[?&]qa\b/.test(location.search))window.__qa={PROG,TPL,save:()=>save(),rc:q=>ruleCoach(q),EX,FD,FOODS,BEG,FIG,FIG2,REGR,RECW,HEAVY,CHAMP,MUS,weekPlan,mealsFor,calc,dayT,streak,setP:p=>{S=blank();S.set=defSet();S.profile=p;S.start=dk()},get S(){return S}};
 render();
 cloudInit();refreshSteps();syncReminders();
 if(NV){const po=nv('pendingOpen');if(po==='update')window.__openUpd=true;setTimeout(()=>updCheck(window.__openUpd),1500)}
