@@ -1,0 +1,37 @@
+name: Compilar APK y AAB
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS: ${{ secrets.FORGE_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - name: Llave de firma (opcional, para Google Play)
+        if: ${{ env.KS != '' }}
+        run: echo "$KS" | base64 -d > $RUNNER_TEMP/forge.jks && echo "FORGE_KEYSTORE=$RUNNER_TEMP/forge.jks" >> $GITHUB_ENV
+      - name: Compilar
+        env:
+          FORGE_KEYSTORE_PASSWORD: ${{ secrets.FORGE_KEYSTORE_PASSWORD }}
+          FORGE_KEY_ALIAS: ${{ secrets.FORGE_KEY_ALIAS }}
+          FORGE_KEY_PASSWORD: ${{ secrets.FORGE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          if [ -n "$FORGE_KEYSTORE" ]; then ./gradlew bundleRelease assembleRelease; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FORGE-apk-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.FORGE_KEYSTORE != '' }}
+        with:
+          name: FORGE-google-play
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/apk/release/app-release.apk

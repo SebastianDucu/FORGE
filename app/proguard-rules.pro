@@ -1,0 +1,2 @@
+-keepclassmembers class com.forge.gym.NativeBridge { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.forge.gym.NativeBridge { *; }
