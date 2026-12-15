@@ -8,7 +8,7 @@
 <meta name="claude:search" content="App de gimnasio en español que genera una rutina de entrenamiento avanzada y un plan de comidas a partir de nombre, edad, estatura, peso y objetivo. Calcula calorías y macros, arma rutinas periodizadas para hombre y mujer con ilustraciones de cada ejercicio, temporizador de descanso y registro de series, y muestra el progreso con gráficas, récords y fotos. Interfaz oscura tipo app móvil con tipografía Poppins e iconos de línea, similar a un entrenador personal o planificador fitness.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0B1120;--acd:#E8480C;--wt:#38BDF8;--gd:#FACC15;--sf:#151D2E;--s2:#1E293B;--bd:#2A3650;--ink:#fff;--mu:#94A3B8;--ac:#FF6B1A;--ac2:#22C55E;--er:#F43F5E;--sk:#E2E8F0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -324,6 +324,77 @@ nav.tb button{position:relative}nav.tb button.on::before{content:"";position:abs
 @media(min-width:700px){#app{max-width:680px}nav.tb{left:50%;right:auto;width:min(640px,calc(100% - 20px));transform:translateX(-50%)}nav.tb>div{max-width:none}.md{align-items:center;padding:20px}.sheet{max-width:600px;border-radius:24px;border-bottom:1px solid var(--bd);max-height:88vh}.g2.lfor{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1024px){#app{max-width:760px}.thumbs{justify-content:flex-start}.th{width:240px}}
 @media(orientation:landscape) and (max-height:500px){.hero2,.lhero{min-height:auto}.hc{min-height:150px}.scene{opacity:.6}nav.tb{bottom:6px}nav.tb button{padding:5px 0 6px;flex-direction:row;gap:6px;justify-content:center}nav.tb .fab span{width:44px;height:44px;margin:-12px 0 -4px}nav.tb .fab{flex-direction:column}.hc{min-height:0;padding:14px 18px}.hc h1{font-size:24px}#app{padding-bottom:84px}}
+
+/* ================= FORGE 4: tema forja ================= */
+body{--sc:#FF6B1A;--sc2:#E8480C;--sca:255,107,26}
+body[data-tab=food]{--sc:#22C55E;--sc2:#0EA5A4;--sca:34,197,94}
+body[data-tab=prog]{--sc:#38BDF8;--sc2:#6366F1;--sca:56,189,248}
+body[data-tab=me]{--sc:#FACC15;--sc2:#F97316;--sca:250,204,21}
+html,body{background:#090E1A}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:background .5s;
+ background:radial-gradient(90% 55% at 85% -8%,rgba(var(--sca),.22),transparent 60%),radial-gradient(70% 45% at -10% 30%,rgba(var(--sca),.07),transparent 60%),linear-gradient(180deg,#0E1526 0%,#090E1A 60%)}
+h1,h2{font-weight:800;font-style:italic;letter-spacing:-.025em}
+h1{font-size:32px;line-height:1.02}h2{font-size:22px}
+.card{background:linear-gradient(165deg,#1A2338 0%,#131B2D 60%,#111827 100%);border:1px solid rgba(148,163,184,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px -14px rgba(0,0,0,.7);border-radius:22px}
+.opt,.exc{background:linear-gradient(165deg,#1A2338,#121A2B);border:1px solid rgba(148,163,184,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 10px 26px -6px rgba(var(--sca),.55),inset 0 1px 0 rgba(255,255,255,.35);color:#0B1120;font-weight:700;letter-spacing:.01em;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s}
+.btn:active::after{transform:translateX(120%)}.btn:active{transform:scale(.97)}
+.btn.gh,.btn.gh:hover{background:rgba(148,163,184,.08);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(148,163,184,.22)}
+.chip.a{color:var(--sc);border-color:rgba(var(--sca),.45);background:rgba(var(--sca),.1)}
+.ib{background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.18)}
+/* encabezado de cada pantalla */
+.top{background:linear-gradient(180deg,rgba(9,14,26,.92),rgba(9,14,26,.75));border-bottom:1px solid rgba(var(--sca),.25)}
+.top h1{font-size:30px;background:linear-gradient(100deg,#fff 30%,var(--sc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.top::after{content:"";position:absolute;left:16px;bottom:-1px;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sc),var(--sc2));box-shadow:0 0 14px rgba(var(--sca),.8)}
+/* barra inferior */
+nav.tb{background:rgba(12,17,30,.82);border:1px solid rgba(148,163,184,.14);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+nav.tb button.on{color:var(--sc)}
+nav.tb button.on::before{background:var(--sc)!important;box-shadow:0 0 12px var(--sc)}
+nav.tb button.on .i{filter:drop-shadow(0 0 8px rgba(var(--sca),.8))}
+nav.tb .fab span{background:radial-gradient(circle at 30% 25%,#FFB27A,#FF6B1A 45%,#C2410C)!important;box-shadow:0 0 0 5px #090E1A,0 10px 30px rgba(255,107,26,.6)!important}
+/* Inicio */
+.hh{min-height:230px;border-color:rgba(255,107,26,.35)}
+.hh .hc{min-height:230px}
+.hello{font-size:38px;line-height:.98;max-width:240px}
+.embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#FFB27A;box-shadow:0 0 8px 2px rgba(255,120,40,.8);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),-210px) scale(.2);opacity:0}}
+.hh .hc{position:relative;z-index:2}
+.molten{border:0!important;color:#1A0A02;background:radial-gradient(120% 90% at 100% 0%,#FFD08A 0%,transparent 45%),linear-gradient(140deg,#FF9A4D 0%,#FF6B1A 40%,#D9400B 100%)!important;box-shadow:0 22px 50px -16px rgba(255,90,20,.75),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.molten h2{font-size:30px;color:#1A0A02}
+.molten .mu,.molten .sm{color:rgba(26,10,2,.75)!important}
+.molten .chip{background:rgba(26,10,2,.14);border-color:rgba(26,10,2,.25);color:#1A0A02}
+.molten .strip>div{background:rgba(26,10,2,.82)!important;border-color:transparent!important}
+.molten .btn{background:#0B1120;color:#fff;box-shadow:0 10px 24px rgba(26,10,2,.45)}
+.molten .btn.gh{background:rgba(26,10,2,.12);color:#1A0A02;box-shadow:inset 0 0 0 1.5px rgba(26,10,2,.35)}
+.molten .i{color:inherit}
+.qa button{background:linear-gradient(165deg,#1A2338,#121A2B)!important;border:1px solid rgba(148,163,184,.13)!important}
+.qa button>span{background:color-mix(in srgb,var(--q,#FF6B1A) 16%,transparent)!important;color:var(--q,#FF6B1A)!important;box-shadow:0 0 20px -4px color-mix(in srgb,var(--q,#FF6B1A) 55%,transparent)}
+.rg .ring svg circle:last-of-type,.ring svg circle+circle{filter:drop-shadow(0 0 5px rgba(var(--sca),.55))}
+/* números de estadísticas con el color de la sección */
+.stat b,.lstats b{background:linear-gradient(120deg,#fff,var(--sc));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-weight:800}
+/* rutina: número grande por ejercicio */
+.exc{position:relative;overflow:hidden;border-radius:20px}
+.exn{position:absolute;right:-4px;top:-18px;font-size:84px;font-weight:800;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(var(--sca),.28);pointer-events:none}
+.exc>*:not(.exn){position:relative}
+.exc.ss1,.exc.ss2{box-shadow:inset 3px 0 0 var(--sc)}
+.ttabs{background:rgba(12,17,30,.85)}
+.ttabs button.on{background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 8px 20px -4px rgba(var(--sca),.6)}
+.week button.sel,.week .sel{border-color:var(--sc)!important;box-shadow:0 0 0 1px var(--sc),0 0 18px -2px rgba(var(--sca),.6)}
+/* nutrición y comidas */
+.cring b{font-style:italic;font-weight:800;font-size:26px}
+.meal{border-left:3px solid rgba(var(--sca),.55)}
+.meal.dn{border-left-color:var(--ac2);opacity:.78}
+.meal h3{font-size:17px}
+/* tarjeta de programa y herramientas */
+.tl{background:linear-gradient(165deg,#1A2338,#121A2B);border-color:rgba(148,163,184,.13)}
+.tl:nth-child(1) .i{color:#F97316}.tl:nth-child(2) .i{color:#38BDF8}.tl:nth-child(3) .i{color:#22C55E}
+.pgc{box-shadow:0 18px 40px -18px rgba(250,204,21,.45)}
+/* entrenamiento en curso */
+body[data-tab=work] .card{border-color:rgba(255,107,26,.18)}
+@media(prefers-reduced-motion:reduce){.embers{display:none}}
+@media(max-width:359px){h1{font-size:27px}.hello{font-size:31px}.molten h2{font-size:25px}.exn{font-size:64px}}
 </style>
 
 <div id="app"><div class="splash"><svg width="96" height="96" viewBox="0 0 64 64" role="img" aria-label="FORGE"><defs><linearGradient id="spl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8480C"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#spl)"/><g fill="#0B1120"><rect x="17" y="13" width="8" height="38" rx="2.5"/><rect x="17" y="13" width="25" height="7" rx="2.5"/><rect x="41" y="8.5" width="6" height="16" rx="2"/><rect x="48.5" y="11" width="3.5" height="11" rx="1.5"/><rect x="17" y="29" width="17" height="6.5" rx="2.5"/><rect x="33" y="25" width="5.5" height="14.5" rx="2"/></g></svg><h1>FORGE</h1><p class="mu">Preparando tu entrenador…</p></div></div>
@@ -1029,15 +1100,15 @@ V.home=()=>{
  const P=S.profile,t=today(),k=dk(t),wp=weekPlan(t),s=wp[wdi(t)],ci=cycleInfo(t),L=dayLog(k),M=mealsFor(k),e=eatenFor(k,M),T=calc(),wt=Math.round(T.water*4),done=doneOn(k).length>0,mon=addD(t,-wdi(t)),pl=plateau(),sg=stepGoal(),stk=streak();
  const act=CH.filter(c=>S.ch[c.id]).map(c=>[c,chProgress(c)]).filter(x=>!x[1].done);
  const mini=(v,max,col,lab,sub,act)=>`<button class="rg" ${act?`data-act="${act}"`:''}><div class="ring" style="width:92px;height:92px">${ring(v,max,92,9,col)}<div><b ${v%1?'':`data-cnt="${v}"`} style="font-size:18px">${v%1?r1(v):nf(v)}</b></div></div><span class="b sm">${lab}</span><span class="xs mu">${sub}</span></button>`;
- return`<div class="hero2" style="margin-top:16px">${scene()}<div class="hc"><div class="row sp" style="align-items:flex-start"><div><p class="sm" style="color:#cbd5e1">${DN[wdi(t)]}, ${fmtD(t)}</p><h1 style="font-size:30px">Hola, ${esc(P.name)}</h1></div><button class="ib gl" data-act="coach" aria-label="Coach">${ic('sparkle')}</button></div><p class="quote">${FR[doy(t)%FR.length]}</p><div class="row wrap g8"><span class="chip a gl">${ic('cal',14)} Semana ${ci.wk} de 6 · ${PHASE[ci.wk]}</span><span class="chip gl"><span class="fl">${ic('flame',14)}</span> ${stk} ${stk===1?'día':'días'} de racha</span></div></div></div>
+ return`<div class="hero2 hh" style="margin-top:16px">${scene()}<div class="embers" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${(i*37+11)%96}%;animation-delay:${(i*0.53)%4.2}s;animation-duration:${3.2+(i*7%10)/5}s;--dx:${(i%2?1:-1)*(6+i*5%22)}px"></i>`).join('')}</div><div class="hc"><div class="row sp" style="align-items:flex-start"><div><p class="sm" style="color:#cbd5e1">${DN[wdi(t)]}, ${fmtD(t)}</p><h1 class="hello">Hola, ${esc(P.name)}</h1></div><button class="ib gl" data-act="coach" aria-label="Coach">${ic('sparkle')}</button></div><p class="quote">${FR[doy(t)%FR.length]}</p><div class="row wrap g8"><span class="chip a gl">${ic('cal',14)} Semana ${ci.wk} de 6 · ${PHASE[ci.wk]}</span><span class="chip gl"><span class="fl">${ic('flame',14)}</span> ${stk} ${stk===1?'día':'días'} de racha</span></div></div></div>
  ${updBanner()}
  ${pl?`<div class="note sec">${ic('info',20)}<div class="col2"><span>${pl}</span><button class="btn s" data-act="adj">Aplicar ajuste</button></div></div>`:''}
  <div class="sec card glass"><div class="row sp" style="margin-bottom:6px"><h3>Hoy</h3>${L.ck?(()=>{const R=readiness(L.ck.score);return`<button class="chip" data-act="ck-open" style="color:${R.c};border-color:${R.c}">${ic('zap',12)} ${L.ck.score} · ${R.l}</button>`})():`<button class="chip a" data-act="ck-open">${ic('zap',12)} ¿Cómo llegas hoy?</button>`}</div><div class="rings3">${mini(e.k,M.T.k,'var(--ac)','Calorías','de '+nf(M.T.k),'nav-food')}${mini(L.steps||0,sg,'var(--ac2)','Pasos','de '+nf(sg),'steps')}${mini(L.water*.25,T.water,'#38BDF8','Agua (L)','de '+T.water+' L','water-add')}</div>${L.akcal||L.sleep?`<div class="wst">${L.akcal?`<div><b>${nf(L.akcal)}</b><span>kcal activas (reloj)</span></div>`:''}${L.sleep?`<div><b>${Math.floor(L.sleep/60)} h ${L.sleep%60} min</b><span>sueño anoche</span></div>`:''}${L.hr?`<div><b>${L.hr}</b><span>pulso promedio</span></div>`:''}</div><p class="xs mu" style="margin-top:8px">Las calorías del reloj son una referencia: no las sumes a tu meta.</p>`:''}</div>
- <div class="sec"><div class="card col ${s&&!done?'glow':''}" style="${s&&!done?'background:linear-gradient(135deg,rgba(255,107,26,.16),var(--sf) 55%) padding-box,linear-gradient(135deg,rgba(255,107,26,.7),rgba(55,65,81,.5) 50%) border-box':''}">
+ <div class="sec"><div class="card col ${s&&!done?'molten':''}">
  ${s?`<div class="row sp"><span class="chip ${done?'k':'a'}">${done?ic('check',14)+' Completado':s.opt?'Opcional hoy':'Entrenamiento de hoy'}</span><span class="mu sm">${ic('timer',16)} ${s.mins} min</span></div><h2>${esc(s.name)}</h2><div class="strip">${s.ex.slice(0,6).map(x=>`<div>${fig(EX[x.id].p,60,45)}</div>`).join('')}</div><p class="mu sm">${s.ex.length} ejercicios · ${s.opt?s.ex[0].sets+' rondas':s.ex.reduce((a,x)=>a+x.sets,0)+' series'}${s.fin?' · '+esc(s.fin.n):''}</p><div class="row g8"><button class="btn" style="flex:1" data-act="start" data-v="${wdi(t)}">${ic('play',18)} ${done?'Entrenar de nuevo':'Empezar'}</button><button class="btn gh" data-act="nav" data-v="train">Ver rutina</button></div>`
  :`<div class="row"><span class="oi" style="width:46px;height:46px;border-radius:12px;background:var(--s2);display:grid;place-items:center;color:var(--ac)">${ic('moon')}</span><div><h2>Día de descanso</h2><p class="mu sm">El músculo crece mientras te recuperas. Camina de 30 a 45 minutos y haz 10 minutos de movilidad.</p></div></div>`}
  </div></div>
- <div class="qa sec"><button data-act="coach"><span>${ic('sparkle')}</span>Coach IA</button><button data-act="retos"><span>${ic('trophy')}</span>Retos</button><button data-act="photo"><span>${ic('camera')}</span>Foto de comida</button><button data-act="share"><span>${ic('share')}</span>Compartir</button></div>
+ <div class="qa sec"><button data-act="coach" style="--q:#A78BFA"><span>${ic('sparkle')}</span>Coach IA</button><button data-act="retos" style="--q:#FACC15"><span>${ic('trophy')}</span>Retos</button><button data-act="photo" style="--q:#22C55E"><span>${ic('camera')}</span>Foto de comida</button><button data-act="share" style="--q:#38BDF8"><span>${ic('share')}</span>Compartir</button></div>
  <div class="sec"><div class="row sp" style="margin-bottom:10px"><h3>Tu semana</h3><span class="xs mu">${new Set(S.workouts.filter(w=>pd(w.d)>=mon).map(w=>w.d)).size} de ${wp.filter(x=>x&&!x.opt).length} días</span></div><div class="week">${Array.from({length:7},(_,i)=>{const d=addD(mon,i),kk=dk(d),tr=!!wp[i],dn=doneOn(kk).length>0;return`<div class="${tr?'tr':''} ${dn?'dn':''} ${kk===k?'td':''}"><span>${DS[i]}</span><span class="dot">${dn?ic('check',14):''}</span></div>`}).join('')}</div></div>
  ${act.length?`<div class="sec"><div class="row sp" style="margin-bottom:10px"><h3>Retos activos</h3><button class="lk xs" data-act="retos">Ver todos</button></div>${act.map(([c,p])=>`<div class="card col2" style="margin-bottom:8px"><div class="row sp"><span class="row g8"><span class="ac">${ic(c.ic,18)}</span><b class="sm">${c.n}</b></span><span class="xs mu">Día ${p.dayN}/${c.days}</span></div><div class="bar"><i style="width:${p.ok/c.days*100}%"></i></div><div class="row sp xs"><span class="mu">Hoy: ${c.goal(p.dayN)}</span>${c.auto?`<span class="${p.todayOk?'ok':'mu'}">${p.todayOk?'Cumplido':'Automático'}</span>`:`<button class="lk" data-act="ch-day" data-v="${c.id}">${p.todayOk?'Hecho':'Marcar hoy'}</button>`}</div></div>`).join('')}</div>`:''}
  <div class="sec card col"><div class="row sp"><h3>Macros de hoy</h3><button class="lk xs" data-act="nav" data-v="food">Ver comidas</button></div>${mbar('Proteína',e.p,M.T.p)}${mbar('Carbohidratos',e.c,M.T.c,'#38BDF8')}${mbar('Grasas',e.f,M.T.f,'#FBBF24')}<div class="row sp"><span class="sm mu">${ic('drop',16)} Agua: ${L.water} de ${wt} vasos</span><div class="row g8"><button class="ib" data-act="water" data-v="-1" aria-label="Quitar vaso">${ic('minus')}</button><button class="ib" style="background:#38BDF8;border-color:#38BDF8;color:#0B1120" data-act="water" data-v="1" aria-label="Agregar vaso">${ic('plus')}</button></div></div></div>`;
@@ -1092,7 +1163,7 @@ V.train=()=>{
  <div class="sec week">${Array.from({length:7},(_,i)=>{const d=addD(mon,i),dn=doneOn(dk(d)).length>0;return`<button class="${wp[i]?'tr':''} ${dn?'dn':''} ${i===trainDay?'sel':''}" data-act="day" data-v="${i}"><span>${DS[i]}</span><span class="dot">${dn?ic('check',14):d.getDate()}</span></button>`}).join('')}</div>
  ${s?`<div class="sec"><div class="row sp" style="align-items:flex-start"><div><h2>${esc(s.name)}</h2><p class="mu sm">${DN[trainDay]} · ${s.mins} min · ${s.opt?s.ex[0].sets+' rondas en circuito':s.ex.reduce((a,e)=>a+e.sets,0)+' series'}</p></div>${s.dl?'<span class="chip a">Descarga</span>':''}</div>
  ${s.dl?`<div class="note sec" style="border-color:rgba(56,189,248,.5)">${ic('info',20)}<span><b>Semana de descarga.</b> Usa el 60-70% de tu carga habitual y no llegues al fallo: así tu cuerpo se recupera y rindes más en el próximo ciclo.</span></div>`:''}<div class="card sec" style="margin-top:14px"><div class="row g8" style="margin-bottom:8px"><span class="ac">${ic('flame',18)}</span><h3>Calentamiento</h3></div><ul class="lst mu">${s.warm.map(w=>`<li>${w}</li>`).join('')}</ul></div>
- <div class="sec">${s.ex.map((e,j)=>{const x=EX[e.id],lf=lastFor(e.id,e.reps);return`<div class="exc ${e.ss?'ss'+e.ss:''}">${fig(x.p)}<div><div class="row sp" style="align-items:flex-start"><h3>${j+1}. ${esc(x.n)}</h3></div><div class="meta"><span class="chip a">${e.sets} x ${e.reps}</span><span class="chip">${ic('timer',12)} ${e.rest} s</span><span class="chip">RIR ${e.rir}</span><span class="chip">${MUS[x.m]}</span>${tag(x.id)}</div>${e.tech&&!s.dl?`<p class="sm ac" style="margin-top:6px">${ic('zap',14)} ${e.tech}</p>`:''}${lf?`<p class="xs mu" style="margin-top:4px">Última vez: ${lf.w} kg x ${lf.r}${lf.up?` · <span class="ok">Sube a ${lf.sug} kg</span>`:''}</p>`:''}<div class="acts"><button class="btn gh s" data-act="ex-info" data-v="${e.id}">${ic('info',16)} Técnica</button><button class="btn gh s" data-act="swap-ex" data-v="${e.sk}" data-m="${e.m}" data-id="${e.id}">${ic('swap',16)} Cambiar</button></div></div></div>`}).join('')}</div>
+ <div class="sec">${s.ex.map((e,j)=>{const x=EX[e.id],lf=lastFor(e.id,e.reps);return`<div class="exc ${e.ss?'ss'+e.ss:''}"><span class="exn" aria-hidden="true">${j+1}</span>${fig(x.p)}<div><div class="row sp" style="align-items:flex-start"><h3>${j+1}. ${esc(x.n)}</h3></div><div class="meta"><span class="chip a">${e.sets} x ${e.reps}</span><span class="chip">${ic('timer',12)} ${e.rest} s</span><span class="chip">RIR ${e.rir}</span><span class="chip">${MUS[x.m]}</span>${tag(x.id)}</div>${e.tech&&!s.dl?`<p class="sm ac" style="margin-top:6px">${ic('zap',14)} ${e.tech}</p>`:''}${lf?`<p class="xs mu" style="margin-top:4px">Última vez: ${lf.w} kg x ${lf.r}${lf.up?` · <span class="ok">Sube a ${lf.sug} kg</span>`:''}</p>`:''}<div class="acts"><button class="btn gh s" data-act="ex-info" data-v="${e.id}">${ic('info',16)} Técnica</button><button class="btn gh s" data-act="swap-ex" data-v="${e.sk}" data-m="${e.m}" data-id="${e.id}">${ic('swap',16)} Cambiar</button></div></div></div>`}).join('')}</div>
  ${s.fin?`<div class="card sec" style="border-color:rgba(255,107,26,.45)"><div class="row g8"><span class="ac">${ic('zap',18)}</span><h3>Finalizador: ${esc(s.fin.n)}</h3></div><p class="mu sm" style="margin-top:6px">${esc(s.fin.d)}</p></div>`:''}
  ${s.opt?`<div class="note sec">${ic('info',20)}<span>Sesión opcional para acelerar la quema de grasa. Si te sientes muy cansado, cámbiala por una caminata de 45 minutos.</span></div>`:''}
  <div class="card sec"><div class="row g8"><span class="ac">${ic('heart',18)}</span><h3>Vuelta a la calma</h3></div><p class="mu sm" style="margin-top:6px">5 minutos de estiramientos de los músculos trabajados y respiración diafragmática.</p></div>
@@ -1509,7 +1580,8 @@ function softRender(){if(!S.profile||S.active||$('#nav').hidden)return;const y=s
 function render(){
  if(!S.set)S.set=defSet();S.set.rem.steps=S.set.rem.steps||{on:false};S.ch=S.ch||{};S.chat=S.chat||[];S.recent=S.recent||[];
  if(!S.profile){if(!D){D=newD();obStep=-1}renderOb();return}
- if(S.active){renderWork();return}
+ if(S.active){document.body.dataset.tab='work';renderWork();return}
+ document.body.dataset.tab=tab;
  $('#nav').hidden=false;
  document.querySelectorAll('nav.tb button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
  const fresh=lastTab!==tab;lastTab=tab;
