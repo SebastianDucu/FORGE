@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -17,7 +19,7 @@ android {
 
     // Firma para Google Play: define las variables de entorno o el archivo keystore.properties (ver PUBLICAR_EN_GOOGLE_PLAY.md)
     val ksFile = rootProject.file("keystore.properties")
-    val ks = java.util.Properties().apply { if (ksFile.exists()) load(ksFile.inputStream()) }
+    val ks = Properties().apply { if (ksFile.exists()) ksFile.inputStream().use { load(it) } }
     val storePath = System.getenv("FORGE_KEYSTORE") ?: ks.getProperty("storeFile")
     if (storePath != null) {
         signingConfigs {
