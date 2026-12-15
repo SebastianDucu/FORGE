@@ -122,14 +122,16 @@ object Reminders {
         title: String,
         text: String,
         rest: Boolean,
+        action: String? = null,
     ) {
         val open =
             PendingIntent.getActivity(
                 ctx,
-                0,
+                id,
                 Intent(ctx, MainActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                PendingIntent.FLAG_IMMUTABLE,
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    .putExtra("open", action ?: ""),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
         val n =
             NotificationCompat
@@ -154,6 +156,18 @@ class ReminderReceiver : BroadcastReceiver() {
         intent: Intent,
     ) {
         when (intent.getStringExtra("kind")) {
+            // Revisión diaria de versiones nuevas
+            "update" -> {
+                val pr = goAsync()
+                thread {
+                    try {
+                        Updater.check(ctx, true)
+                    } finally {
+                        pr.finish()
+                    }
+                }
+                return
+            }
             // Medianoche: intenta guardar la línea base del podómetro. Algunos teléfonos no entregan el sensor
             // a apps cerradas (Android 9+); en ese caso el conteo empieza al abrir la app y lo indicamos en la app.
             "midnight" -> {
@@ -217,6 +231,7 @@ class BootReceiver : BroadcastReceiver() {
     ) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             Reminders.reschedule(ctx)
+            Updater.scheduleDaily(ctx)
             // tras reiniciar, el contador vuelve a cero: StepCounter.record lo detecta en la siguiente lectura
         }
     }

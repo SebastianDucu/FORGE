@@ -44,6 +44,6 @@ jobs:
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk FORGE.apk
           TAG="build-${{ github.run_number }}"
-          gh release create "$TAG" FORGE.apk --title "FORGE (compilación ${{ github.run_number }})" --notes "APK lista para instalar. Descarga FORGE.apk, ábrelo en tu celular y permite instalar desde orígenes desconocidos." --latest
+          gh release create "$TAG" FORGE.apk --title "FORGE (compilación ${{ github.run_number }})" --notes "$(git log -1 --pretty=%B)" --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

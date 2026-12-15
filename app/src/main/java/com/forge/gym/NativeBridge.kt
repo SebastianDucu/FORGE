@@ -23,6 +23,20 @@ class NativeBridge(
 ) {
     @JavascriptInterface fun version(): String = "2"
 
+    // ---------- Actualizaciones ----------
+    @JavascriptInterface fun appVersion(): String =
+        JSONObject().put("version", Updater.versionName(act)).put("build", Updater.currentBuild(act)).toString()
+
+    /** Responde con FORGE_onUpdate({current, latest, available, url, notes}) */
+    @JavascriptInterface fun checkUpdate() {
+        thread { act.callJs("FORGE_onUpdate", Updater.check(act, false).toString()) }
+    }
+
+    @JavascriptInterface fun downloadUpdate(url: String) = Updater.downloadAndInstall(act, url)
+
+    /** Acción pendiente al abrir la app desde una notificación (por ejemplo "update"). */
+    @JavascriptInterface fun pendingOpen(): String = act.takePendingOpen()
+
     // ---------- Notificaciones ----------
     @JavascriptInterface fun requestNotifications() = act.runOnUiThread { act.requestNotifications() }
 

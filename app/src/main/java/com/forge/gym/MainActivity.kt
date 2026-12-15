@@ -18,6 +18,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import android.widget.FrameLayout
 import androidx.health.connect.client.PermissionController
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
@@ -31,6 +36,13 @@ import java.io.File
  */
 class MainActivity : AppCompatActivity() {
     lateinit var web: WebView
+    private var pendingOpen = ""
+
+    fun takePendingOpen(): String {
+        val p = pendingOpen
+        pendingOpen = ""
+        return p
+    }
     lateinit var health: HealthHelper
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
@@ -73,6 +85,10 @@ class MainActivity : AppCompatActivity() {
         window.statusBarColor = Color.parseColor("#0B1120")
         window.navigationBarColor = Color.parseColor("#0B1120")
         Reminders.createChannels(this)
+        Updater.scheduleDaily(this)
+        pendingOpen = intent?.getStringExtra("open") ?: ""
+        // Pantalla completa de borde a borde (obligatorio en Android 15): dejamos espacio para las barras del sistema
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         health = HealthHelper(this)
 
         val loader =
@@ -89,6 +105,8 @@ class MainActivity : AppCompatActivity() {
                 settings.databaseEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
                 settings.allowFileAccess = false
+            // Respeta el tamaño de letra del sistema, con un tope para que el diseño no se rompa
+            settings.textZoom = (minOf(resources.configuration.fontScale, 1.3f) * 100).toInt()
                 addJavascriptInterface(NativeBridge(this@MainActivity), "ForgeNative")
                 webViewClient =
                     object : WebViewClientCompat() {
@@ -134,7 +152,19 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
             }
-        setContentView(web)
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#0B1120")) }
+        root.addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        setContentView(root)
+        WindowInsetsControllerCompat(window, root).isAppearanceLightStatusBars = false
+        WindowInsetsControllerCompat(window, root).isAppearanceLightNavigationBars = false
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b =
+                insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime(),
+                )
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
 
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState)
@@ -158,6 +188,12 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         StepCounter.start(this)
         callJs("FORGE_onResume", "{}")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val o = intent.getStringExtra("open") ?: ""
+        if (o.isNotEmpty()) callJs("FORGE_onOpen", JSONObject().put("open", o).toString())
     }
 
     override fun onPause() {

@@ -205,7 +205,7 @@ nav.tb button.on{color:var(--ac)}
 .stat{border-radius:18px;background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%)}
 h1{letter-spacing:-.6px}h2{letter-spacing:-.3px}
 .top{position:sticky;top:0;z-index:15;margin:0 -16px;padding:14px 16px 12px;background:rgba(11,17,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(42,54,80,.6);justify-content:flex-start}
-.top>div:first-of-type{flex:1}.top h1{font-size:24px}
+.top>div:first-of-type{flex:1}.top h1{font-size:24px;overflow-wrap:anywhere}.top>div:first-child{min-width:0}
 .ob .prog i.on{background:linear-gradient(90deg,#FF8A3D,#E8480C)}
 .opt{border-radius:18px}.opt.on{box-shadow:0 0 0 3px rgba(255,107,26,.15)}
 .land{padding-bottom:40px}
@@ -238,6 +238,7 @@ h1{letter-spacing:-.6px}h2{letter-spacing:-.3px}
 .faq{border-bottom:1px solid var(--bd);padding:4px 0}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;font-weight:600}.faq summary::-webkit-details-marker{display:none}.faq[open] summary svg{transform:rotate(90deg)}.faq p{padding-bottom:12px}
 .lend{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 0}
 @media(max-width:380px){.lhc h1{font-size:30px}.lstats b{font-size:18px}.pill3{grid-template-columns:1fr}}
+.updb{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:1px solid transparent;color:var(--ink);background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(135deg,#FF8A3D,#38BDF8) border-box}.updb .oi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#38BDF8;flex:none}.updb .tx{flex:1}.updb .tx b{display:block}.updb .tx span{font-size:12px;color:var(--mu)}
 .pg{animation:pg .32s cubic-bezier(.2,.7,.2,1)}@keyframes pg{from{opacity:0;transform:translateY(10px)}}
 #app{padding-bottom:130px}
 nav.tb{left:10px;right:10px;bottom:10px;border-radius:26px;border:1px solid rgba(75,85,99,.6);background:rgba(15,20,32,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -297,6 +298,11 @@ nav.tb button{position:relative}nav.tb button.on::before{content:"";position:abs
 .wst{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}.wst div{text-align:center}.wst b{display:block;font-size:16px}.wst span{font-size:11px;color:var(--mu)}
 .sbars{position:relative;display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:120px;align-items:end;padding-bottom:18px}.sbars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.sbars i{display:block;width:100%;border-radius:5px 5px 2px 2px}.sbars span{font-size:10px;color:var(--mu);position:absolute;bottom:0}.sbars>div{position:relative}.sgoal{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--ac2);margin-bottom:18px;opacity:.7}
 .pr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.pr:last-child{border-bottom:0}
+
+@media(max-width:359px){#app{padding-left:12px;padding-right:12px}.top{margin:0 -12px;padding-left:12px;padding-right:12px}.top h1{font-size:21px}.qa{grid-template-columns:repeat(2,minmax(0,1fr))}.lstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ckseg button{font-size:11px}.rings3 .ring{transform:scale(.88)}h1{font-size:24px}.lhc h1{font-size:28px}.st{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px}.st .ib{width:48px;height:48px}.wup{grid-template-columns:repeat(2,minmax(0,1fr))}.demo4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){#app{max-width:680px}nav.tb{left:50%;right:auto;width:min(640px,calc(100% - 20px));transform:translateX(-50%)}nav.tb>div{max-width:none}.md{align-items:center;padding:20px}.sheet{max-width:600px;border-radius:24px;border-bottom:1px solid var(--bd);max-height:88vh}.g2.lfor{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){#app{max-width:760px}.thumbs{justify-content:flex-start}.th{width:240px}}
+@media(orientation:landscape) and (max-height:500px){.hero2,.lhero{min-height:auto}.hc{min-height:150px}.scene{opacity:.6}nav.tb{bottom:6px}nav.tb button{padding:5px 0 6px;flex-direction:row;gap:6px;justify-content:center}nav.tb .fab span{width:44px;height:44px;margin:-12px 0 -4px}nav.tb .fab{flex-direction:column}.hc{min-height:0;padding:14px 18px}.hc h1{font-size:24px}#app{padding-bottom:84px}}
 </style>
 
 <div id="app"><div class="splash"><svg width="96" height="96" viewBox="0 0 64 64" role="img" aria-label="FORGE"><defs><linearGradient id="spl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8480C"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#spl)"/><g fill="#0B1120"><rect x="17" y="13" width="8" height="38" rx="2.5"/><rect x="17" y="13" width="25" height="7" rx="2.5"/><rect x="41" y="8.5" width="6" height="16" rx="2"/><rect x="48.5" y="11" width="3.5" height="11" rx="1.5"/><rect x="17" y="29" width="17" height="6.5" rx="2.5"/><rect x="33" y="25" width="5.5" height="14.5" rx="2"/></g></svg><h1>FORGE</h1><p class="mu">Preparando tu entrenador…</p></div></div>
@@ -942,6 +948,7 @@ V.home=()=>{
  const act=CH.filter(c=>S.ch[c.id]).map(c=>[c,chProgress(c)]).filter(x=>!x[1].done);
  const mini=(v,max,col,lab,sub,act)=>`<button class="rg" ${act?`data-act="${act}"`:''}><div class="ring" style="width:92px;height:92px">${ring(v,max,92,9,col)}<div><b ${v%1?'':`data-cnt="${v}"`} style="font-size:18px">${v%1?r1(v):nf(v)}</b></div></div><span class="b sm">${lab}</span><span class="xs mu">${sub}</span></button>`;
  return`<div class="hero2" style="margin-top:16px">${scene()}<div class="hc"><div class="row sp" style="align-items:flex-start"><div><p class="sm" style="color:#cbd5e1">${DN[wdi(t)]}, ${fmtD(t)}</p><h1 style="font-size:30px">Hola, ${esc(P.name)}</h1></div><button class="ib gl" data-act="coach" aria-label="Coach">${ic('sparkle')}</button></div><p class="quote">${FR[doy(t)%FR.length]}</p><div class="row wrap g8"><span class="chip a gl">${ic('cal',14)} Semana ${ci.wk} de 6 · ${PHASE[ci.wk]}</span><span class="chip gl"><span class="fl">${ic('flame',14)}</span> ${stk} ${stk===1?'día':'días'} de racha</span></div></div></div>
+ ${updBanner()}
  ${pl?`<div class="note sec">${ic('info',20)}<div class="col2"><span>${pl}</span><button class="btn s" data-act="adj">Aplicar ajuste</button></div></div>`:''}
  <div class="sec card glass"><div class="row sp" style="margin-bottom:6px"><h3>Hoy</h3>${L.ck?(()=>{const R=readiness(L.ck.score);return`<button class="chip" data-act="ck-open" style="color:${R.c};border-color:${R.c}">${ic('zap',12)} ${L.ck.score} · ${R.l}</button>`})():`<button class="chip a" data-act="ck-open">${ic('zap',12)} ¿Cómo llegas hoy?</button>`}</div><div class="rings3">${mini(e.k,M.T.k,'var(--ac)','Calorías','de '+nf(M.T.k),'nav-food')}${mini(L.steps||0,sg,'var(--ac2)','Pasos','de '+nf(sg),'steps')}${mini(L.water*.25,T.water,'#38BDF8','Agua (L)','de '+T.water+' L','water-add')}</div>${L.akcal||L.sleep?`<div class="wst">${L.akcal?`<div><b>${nf(L.akcal)}</b><span>kcal activas (reloj)</span></div>`:''}${L.sleep?`<div><b>${Math.floor(L.sleep/60)} h ${L.sleep%60} min</b><span>sueño anoche</span></div>`:''}${L.hr?`<div><b>${L.hr}</b><span>pulso promedio</span></div>`:''}</div><p class="xs mu" style="margin-top:8px">Las calorías del reloj son una referencia: no las sumes a tu meta.</p>`:''}</div>
  <div class="sec"><div class="card col ${s&&!done?'glow':''}" style="${s&&!done?'background:linear-gradient(135deg,rgba(255,107,26,.16),var(--sf) 55%) padding-box,linear-gradient(135deg,rgba(255,107,26,.7),rgba(55,65,81,.5) 50%) border-box':''}">
@@ -1079,6 +1086,7 @@ V.me=()=>{
  <div class="card col2"><h3>${ic('bell',18)} Recordatorios</h3>${NV?'':'<p class="xs mu">Las notificaciones funcionan en la app Android. Aquí puedes dejarlas listas.</p>'}${[['train','Hora de entrenar','Solo los días con rutina'],['steps','Aviso de pasos','A las 19:30 si te faltan pasos para tu meta'],['meals','Comidas','Según tus '+S.profile.meals+' comidas'],['water','Agua','Cada 2 horas de 9 a 19 h'],['weigh','Pesaje semanal','Lunes a las 7:00']].map(([k,l,d])=>`<div class="pr" style="align-items:center"><span>${l}<br><span class="xs mu">${d}</span></span><span class="row g8">${k==='train'&&S.set.rem.train.on?`<input class="in" type="time" id="remt" value="${esc(S.set.rem.train.t)}" style="width:118px;min-height:40px;padding:6px 10px">`:''}<button class="sw ${S.set.rem[k].on?'on':''}" data-act="rem" data-v="${k}" aria-label="${l}"></button></span></div>`).join('')}</div>
  <button class="opt" data-act="steps"><span class="oi" style="color:var(--ac2)">${ic('steps')}</span><span class="tx"><b>Pasos y salud</b><span>${NV?(S.set.hc?'Health Connect conectado':'Conecta Health Connect, Google Fit o tu reloj'):'Registra tus pasos del día'}</span></span>${ic('chr',18)}</button>
  ${NV?`<div class="card col2"><h3>${ic('sparkle',18)} Coach con IA</h3><p class="xs mu">Pega tu clave de la API de Claude (console.anthropic.com) para que el coach responda cualquier pregunta. Sin clave usa el coach básico sin conexión. La clave se guarda solo en este teléfono.</p><div class="row g8"><input class="in" id="akey" type="password" placeholder="sk-ant-…" value="${esc(S.set.akey)}" autocomplete="off"><button class="btn" data-act="akey">Guardar</button></div></div>`:''}
+ ${updCard()}
  <button class="btn w" data-act="edit">${ic('user',18)} Editar mis datos</button><button class="btn gh w" data-act="export">${ic('copy',18)} Copiar respaldo</button><button class="btn gh w" data-act="import">${ic('refresh',18)} Restaurar respaldo</button><button class="btn gh w" style="color:var(--er)" data-act="reset">${ic('trash',18)} Borrar todos los datos</button></div>
  <button class="lk sm sec" data-act="privacy">${ic('shield',16)} Política de privacidad</button>
  <p class="xs mu sec">FORGE es una guía de entrenamiento y nutrición. No sustituye la valoración de un médico, nutricionista o entrenador certificado. Detén el ejercicio si sientes dolor en el pecho, mareo o falta de aire.</p>`;
@@ -1305,6 +1313,48 @@ function photoView(){
  <button class="btn gh w sec" data-act="photo-new">${ic('camera',18)} Tomar otra foto</button>`);
 }
 
+
+/* ================= actualizaciones automáticas (app Android) ================= */
+let UPD=null,UPS=null,updAsk=false;
+function updCheck(manual){
+ if(!NV)return;updAsk=!!manual;
+ try{if(!manual){const t=+localStorage.getItem('forge.updchk')||0;if(Date.now()-t<6*3600e3&&UPD)return;localStorage.setItem('forge.updchk',String(Date.now()))}}catch(e){}
+ nv('checkUpdate');
+}
+window.FORGE_onUpdate=j=>{
+ let o={};try{o=JSON.parse(j)}catch(e){}
+ if(o.error){if(updAsk)toast('No se pudo comprobar. Revisa tu conexión a internet.');updAsk=false;return}
+ UPD=o;
+ if(updAsk){updAsk=false;if(o.available)updModal();else toast('Tienes la última versión ('+(o.version||'')+')')}
+ else if(o.available&&window.__openUpd){window.__openUpd=false;updModal()}
+ if(!S.active&&!$('#md').classList.contains('on'))softRender();
+};
+window.FORGE_onOpen=j=>{let o={};try{o=JSON.parse(j)}catch(e){}if(o.open==='update'){if(UPD&&UPD.available)updModal();else{window.__openUpd=true;updCheck(true)}}};
+window.FORGE_onUpdateProgress=j=>{let o={};try{o=JSON.parse(j)}catch(e){}UPS=o;if($('#updbox'))updModal()};
+function updBanner(){
+ if(!UPD||!UPD.available)return'';const first=(UPD.notes||'').split('\n').find(x=>x.trim())||'Mejoras y correcciones';
+ return`<button class="updb sec" data-act="upd"><span class="oi">${ic('refresh',20)}</span><span class="tx"><b>Nueva versión disponible</b><span>${esc(first.slice(0,90))}</span></span><span class="btn s">Actualizar</span></button>`;
+}
+function updModal(){
+ if(!UPD)return;const st=UPS&&UPS.state;
+ const notes=esc((UPD.notes||'Mejoras y correcciones').trim()).replace(/\n+/g,'<br>');
+ const prog=st==='downloading'?`<div class="bar" style="height:10px;margin-top:14px"><i style="width:${Math.max(3,UPS.pct||0)}%"></i></div><p class="sm mu" style="margin-top:6px">Descargando… ${UPS.pct>=0?UPS.pct+'%':''}</p>`
+  :st==='installing'?`<div class="note sec">${ic('info',20)}<span>Se abrió el instalador de Android. Toca <b>Instalar</b> (o <b>Actualizar</b>) para terminar. Tus datos se conservan.</span></div>`
+  :st==='permission'?`<div class="note sec">${ic('alert',20)}<span>Android necesita tu permiso una sola vez: activa <b>Permitir de esta fuente</b> para FORGE, vuelve a la app y toca otra vez Actualizar.</span></div>`
+  :st==='error'?`<div class="note r sec">${ic('alert',20)}<span>No se pudo descargar la actualización. Revisa tu conexión e intenta de nuevo.</span></div>`:'';
+ modal(`<div id="updbox"><div class="hd"><h2>Actualizar FORGE</h2><button class="ib" data-act="close" aria-label="Cerrar">${ic('x')}</button></div>
+ <div class="row" style="gap:14px">${logo(56)}<div><p class="b">Versión ${UPD.latest} disponible</p><p class="xs mu">Tienes la compilación ${UPD.current} · ${UPD.size?r1(UPD.size/1e6)+' MB':''}</p></div></div>
+ <div class="card sec col2"><h3>Novedades</h3><p class="sm mu">${notes}</p></div>
+ ${prog}
+ <button class="btn w big sec" data-act="upd-go" ${st==='downloading'?'disabled style="opacity:.6"':''}>${ic('refresh',18)} ${st==='installing'?'Abrir instalador otra vez':'Descargar e instalar'}</button>
+ <p class="xs mu sec">La actualización se instala encima: no pierdes tus datos. Android siempre te pide confirmar la instalación de apps que no vienen de Play Store.</p></div>`);
+}
+function updCard(){
+ if(!NV)return`<div class="card col2"><h3>${ic('refresh',18)} Versión</h3><p class="sm mu">Estás usando la versión web: siempre tiene la última actualización.</p></div>`;
+ let v={};try{v=JSON.parse(nv('appVersion')||'{}')}catch(e){}
+ return`<div class="card col2"><div class="row sp"><h3>${ic('refresh',18)} Actualizaciones</h3>${UPD&&UPD.available?'<span class="chip a">Nueva versión</span>':'<span class="chip k">Al día</span>'}</div><p class="sm mu">Versión ${esc(v.version||'')} · compilación ${esc(v.build??'')}. La app revisa sola cada día y te avisa con una notificación.</p><div class="row g8">${UPD&&UPD.available?'<button class="btn s" data-act="upd">Actualizar ahora</button>':''}<button class="btn gh s" data-act="upd-check">Buscar actualizaciones</button></div></div>`;
+}
+
 /* ---------- render ---------- */
 const ro=new ResizeObserver(()=>drawW());
 let lastTab=null;
@@ -1361,7 +1411,7 @@ function shopModal(){
 }
 function measModal(){
  const f=[['neck','Cuello'],['waist','Cintura (ombligo)'],['hip','Cadera'],['chest','Pecho'],['arm','Brazo'],['thigh','Muslo']];
- modal(`<div class="hd"><h2>Medidas de hoy</h2><button class="ib" data-act="close" aria-label="Cerrar">${ic('x')}</button></div><p class="mu sm" style="margin-bottom:12px">En centímetros, en ayunas y siempre en el mismo punto. Cuello, cintura${S.profile.sex==='f'?' y cadera':''} sirven para calcular tu % de grasa.</p><div class="g2">${f.map(([k,l])=>`<label class="f"><span>${l}</span><input class="in" type="text" inputmode="decimal" id="m_${k}"></label>`).join('')}</div><button class="btn w sec" data-act="save-m">${ic('check',18)} Guardar</button>`);
+ modal(`<div class="hd"><h2>Medidas de hoy</h2><button class="ib" data-act="close" aria-label="Cerrar">${ic('x')}</button></div><p class="mu sm" style="margin-bottom:12px">En centímetros, en ayunas y siempre en el mismo punto. Cuello, cintura${S.profile.sex==='f'?' y cadera':''} sirven para calcular tu % de grasa.</p><div class="g2">${f.map(([k,l])=>`<label class="f"><span>${l}</span><input class="in" type="text" inputmode="decimal" id="m_${k}" aria-label="${l}"></label>`).join('')}</div><button class="btn w sec" data-act="save-m">${ic('check',18)} Guardar</button>`);
 }
 function confirmM(t,s,act,lab){modal(`<h2>${t}</h2><p class="mu" style="margin:8px 0 18px">${s}</p><div class="row g8"><button class="btn gh" style="flex:1" data-act="close">Cancelar</button><button class="btn dg" style="flex:1" data-act="${act}">${lab}</button></div>`)}
 
@@ -1381,6 +1431,9 @@ document.addEventListener('click',ev=>{
  case'rec-more':recOpen=!recOpen;render();break;
  case'champ-more':champOpen=!champOpen;render();break;
  case'guide':guideModal();break;
+ case'upd':UPS=null;updModal();break;
+ case'upd-go':if(UPD&&UPD.url){UPS={state:'downloading',pct:0};updModal();nv('downloadUpdate',UPD.url)}break;
+ case'upd-check':updCheck(true);break;
  case'photo':photoStart(dk(addD(today(),tab==='food'?foodOff:0)));break;
  case'photo-new':photoStart(fpDay);break;
  case'photo-retry':if(FP&&FP.blob){const f=FP.blob;photoRun(new File([f],'foto.jpg',{type:'image/jpeg'}))}break;
@@ -1438,7 +1491,7 @@ document.addEventListener('click',ev=>{
  case'ex-info':exInfo(v);break;
  case'swap-ex':swapModal(v,b.dataset.m,b.dataset.id);break;
  case'pick-alt':S.exSwaps[b.dataset.sk]=v;save();closeM();render();toast('Ejercicio cambiado');break;
- case'close':closeM();break;
+ case'close':{const u=!!$('#updbox');closeM();if(u&&!S.active)softRender();break}
  case'water':{const L=dayLog(dk());L.water=Math.max(0,L.water+(+v));save();render();break}
  case'meal-done':{const k=dk(addD(today(),foodOff)),L=dayLog(k),i=+v,j=L.meals.indexOf(i);j<0?L.meals.push(i):L.meals.splice(j,1);snapEaten(k);save();render();break}
  case'meal-swap':{const k=dk(addD(today(),foodOff))+'_'+v;S.swaps[k]=(S.swaps[k]||0)+1;save();render();toast('Nueva opción con macros similares');break}
@@ -1929,7 +1982,9 @@ V.about=()=>landing('about');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)new MutationObserver(()=>document.querySelectorAll('.vid svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}})).observe(document.body,{childList:true,subtree:true});
 if(/[?&]qa\b/.test(location.search))window.__qa={rc:q=>ruleCoach(q),EX,FD,FOODS,BEG,FIG,FIG2,REGR,RECW,HEAVY,CHAMP,MUS,weekPlan,mealsFor,calc,dayT,streak,setP:p=>{S=blank();S.set=defSet();S.profile=p;S.start=dk()},get S(){return S}};
 render();
-cloudInit();refreshSteps();syncReminders();setInterval(()=>{if(document.visibilityState==='visible')refreshSteps()},60000);
+cloudInit();refreshSteps();syncReminders();
+if(NV){const po=nv('pendingOpen');if(po==='update')window.__openUpd=true;setTimeout(()=>updCheck(window.__openUpd),1500)}
+window.addEventListener('focus',()=>updCheck(false));setInterval(()=>{if(document.visibilityState==='visible')refreshSteps()},60000);
 }
 </script>
 </body>
