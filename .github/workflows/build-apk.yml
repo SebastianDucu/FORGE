@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - name: Llave de firma (opcional, para Google Play)
         if: ${{ env.KS != '' }}
         run: echo "$KS" | base64 -d > $RUNNER_TEMP/forge.jks && echo "FORGE_KEYSTORE=$RUNNER_TEMP/forge.jks" >> $GITHUB_ENV
